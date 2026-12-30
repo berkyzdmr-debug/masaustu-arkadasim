@@ -1,9 +1,8 @@
 {
- "surum": "1.0.14",
+ "surum": "1.0.15",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Bakım: mama ver, oyna, uyut, fırçala",
-  "İyi bakınca daha hızlı büyüyor"
+  "Faren öbür ekrana geçince fark edip peşinden geliyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -15,10 +14,10 @@
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
   "kopru.js": "0ae48042cd6b31dae169aa5e6821aaa39154a7984aa11d98b1bac0b98114f5a6",
   "main.js": "8e7d855f6c79b724343f3c998b856becfe131f7b7c7d30bc343a3b994df75651",
-  "masa.exe": "8d0f1c1e948e74429d9b6ab0ca5f628551aeaeadc896c1459927f8c65a3c74d3",
-  "package.json": "3d84cb30df47a73d2f91cfe76f0ede40d540fc89b51c2ebd89815a57b49fb6b3",
+  "masa.exe": "965f5cc647df371bef4afbfec9a36e77f5662a0092448c2234b4f8514c896135",
+  "package.json": "af486edd3b9f53f032236819874f9764974cf17df21b66d52be9810a6d935d58",
   "pano.html": "519ed74778c1260545e03f0c3cc4c11043ec4128acbd154f01ce704ddace0c3d",
-  "pet.html": "bd98e343665955273414031c08b0154141e25260b8e9006523eb1d7b06a337ba",
+  "pet.html": "36495da82521bd02e87f1aaee3afaae49ea5ad9a5a923dd35066af0a8fac4477",
   "r_ejder_altin.png": "4391d1a2d471698aa9b2dee6b8a0857f12bbc8f5199970b9fbf6353d7c9d8268",
   "r_ejder_buz.png": "ba8f8d889310601c1fb3dfb5c3829808feef6a588989c0beb29b9497457a33e4",
   "r_ejder_kizil.png": "a5ab92d4c4bd673e1f91abba5415fd8c217177bfc9d616e445cf0c23a3ed3049",
