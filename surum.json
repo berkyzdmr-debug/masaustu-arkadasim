@@ -1,10 +1,8 @@
 {
- "surum": "1.0.8",
+ "surum": "1.0.9",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Tutup taşıma baştan yapıldı",
-  "Öbür ekranın simgelerini geçer geçmez görüyor",
-  "Ekran değiştirirken parlama azaltıldı"
+  "Uygulamaların önündeyken de tutulabiliyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -15,11 +13,11 @@
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
   "kopru.js": "6e9b074f208a844010a205e2f37fafdabe51633ac421ff98a1018330eb6054be",
-  "main.js": "c58962fdf90bf5890e1953e1839b12c2a55293e4fe281cec06c1aa5b889a95e6",
-  "masa.exe": "651309156b3a83e21f87ebfda0e94e33e4eab85240d2f33cb7116924679986da",
-  "package.json": "80d9a648b4f4015579a91ddde887e42a3ac1830fd0b0f7b2e087a5a81bcd88f3",
+  "main.js": "856678b37b2b5d6f5c643758c0b1c0b6716d5d34be4e3887429104ef698b43b4",
+  "masa.exe": "4dfd7d157ba1f171592b47b79267645ac9fd6b582d310eb4ccf7c0d27bdfacf9",
+  "package.json": "13811f0170dfc95c3a02c890d45fff219c1d6c017274957e430576614a9cc7a8",
   "pano.html": "559156e29b45369020919c1793a77df6a9d3105aadd6f946557dd080fa803e0b",
-  "pet.html": "9c5db2e83dcb79aa998409ffa96217a288bf03981869b0b028a6cc7446d6ef65",
+  "pet.html": "02a2a0cfa5a185ff8d226b464a3ddd69693d6adaa9294042082ee352aa78e61a",
   "simge.ico": "87861782ebe326711933632cc88d74fbd17ee2ce8b18c1ccdb5e51f75ba82b12",
   "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8"
  }

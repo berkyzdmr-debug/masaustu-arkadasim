@@ -4303,7 +4303,9 @@ let gecti=0,taze=0;setInterval(()=>{if(gecti&&!p.gec){gecti=0;window.kopru?.yoll
 setInterval(()=>{if(window.tutus&&!bas&&p.mod!=='tut'&&!p.hava&&!(oy&&oy.el)){window.tutus=0;window.kopru?.yolla('tutus',0)}},400);
 /* fare bilgisi okuyucudan gelir: pencere arkadayken de tutma, taşıma, bırakma şaşmaz */
 {const M=c['onpointermove'],D=c['onpointerdown'],U=c['onpointerup'];let son=null,b0=0;c['onpointermove']=e=>{if(!window.yf)M(e)};c['onpointerdown']=e=>{if(!window.yf)D(e)};c['onpointerup']=e=>{if(!window.yf)U(e)};c['onpointercancel']=e=>{if(!window.yf)U(e)};
- window.fareGeldi=f=>{if(!f){if(bas||oy&&oy.el)U({});window.yf=0;b0=0;return}window.yf=1;const[X,Y,b,ac]=f,e={clientX:X,clientY:Y,pointerId:-1};son=f;if(b&&!b0&&ac&&window.hazir&&!window.DUR)D(e);if(bas||oy&&oy.el||ac)M(e);else{fare={x:X,y:Y,t:performance.now()};if(window.ustu){window.ustu=false;window.kopru?.yolla('tikla',false)}}if(!b&&b0)U(e);b0=b};
- setInterval(()=>{if(window.yf&&son&&!bas&&!(oy&&oy.el)&&!window.DUR){const u=!!son[3]&&(ustunde({clientX:son[0],clientY:son[1]})||!!oyUst({clientX:son[0],clientY:son[1]}));if(u!==!!window.ustu){window.ustu=u;window.kopru?.yolla('tikla',u)}}},120)}
+ /* pet öndeyse altındaki uygulama engel değil; menü ve pano engel */
+ const benimMi=f=>f[3]===1||f[3]===0&&!!window.ONDE;
+ window.fareGeldi=f=>{if(!f){if(bas||oy&&oy.el)U({});window.yf=0;b0=0;return}window.yf=1;const[X,Y,b]=f,ac=benimMi(f),e={clientX:X,clientY:Y,pointerId:-1};son=f;if(b&&!b0&&ac&&window.hazir&&!window.DUR)D(e);if(bas||oy&&oy.el||ac)M(e);else{fare={x:X,y:Y,t:performance.now()};if(window.ustu){window.ustu=false;window.kopru?.yolla('tikla',false)}}if(!b&&b0)U(e);b0=b};
+ setInterval(()=>{if(window.yf&&son&&!bas&&!(oy&&oy.el)&&!window.DUR){const u=benimMi(son)&&(ustunde({clientX:son[0],clientY:son[1]})||!!oyUst({clientX:son[0],clientY:son[1]}));if(u!==!!window.ustu){window.ustu=u;window.kopru?.yolla('tikla',u)}}},120)}
 setInterval(()=>{if(!window.DUR&&window.hazir){sevgi=Math.min(40,sevgi+4);kazan(4,1)}},60000);
 </script></body></html>

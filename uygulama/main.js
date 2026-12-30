@@ -36,7 +36,7 @@ function panoGonder(){gonder(pano,'durum',{ayar,durum:sonDurum,oku:Object.entrie
 function otoAyar(){if(process.platform!=='win32'||!app.isPackaged)return;app.setLoginItemSettings({openAtLogin:!!ayar.oto,name:'MasaustuArkadasim',path:process.execPath,args:['--acilis']})}
 /* masaüstü okuyucusu: pencere ve simge yerleri (yalnızca okur) */
 let simgeci=null,fareci=null,fareVar=false;const gecir=()=>fareVar?undefined:{forward:true};
-function fareGeldi(f){if(!pet||pet.isDestroyed()||!pet.isVisible())return;const a=alan(),u=process.platform==='win32'?screen.screenToDipPoint({x:f[0],y:f[1]}):{x:f[0],y:f[1]};gonder(pet,'fare',[u.x-a.x,u.y-a.y,f[2],f[3]])}
+function fareGeldi(f){if(!pet||pet.isDestroyed()||!pet.isVisible())return;const a=alan(),u=process.platform==='win32'?screen.screenToDipPoint({x:f[0],y:f[1]}):{x:f[0],y:f[1]};let alt=f[3];if(pano&&!pano.isDestroyed()&&pano.isVisible()){const b=pano.getBounds();if(u.x>=b.x&&u.x<b.x+b.width&&u.y>=b.y&&u.y<b.y+b.height)alt=2}gonder(pet,'fare',[u.x-a.x,u.y-a.y,f[2],alt])}
 const birles={p:[],i:[]};
 function okuyucuAc(){if(process.platform!=='win32')return;const y=path.join(process.resourcesPath,'masa.exe');if(!fs.existsSync(y)){okuHata('p','masa.exe yok');return}if(!okuyucu)okuyucu=surec(y,'p',()=>okuyucu=null);if(!simgeci)simgeci=surec(y,'i',()=>simgeci=null);if(!fareci)fareci=surec(y,'f',()=>{fareci=null;fareVar=false;gonder(pet,'fare',null);if(pet&&!pet.isDestroyed()&&!tikV)pet.setIgnoreMouseEvents(true,{forward:true})})}
 /* "p" pencereleri, "i" simgeleri okur; biri düşerse öbürü sürer */
