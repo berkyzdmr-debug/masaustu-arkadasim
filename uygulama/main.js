@@ -4,7 +4,7 @@ const path=require('path'),fs=require('fs'),{spawn}=require('child_process'),G=r
 if(!app.requestSingleInstanceLock()){app.quit();return}
 app.commandLine.appendSwitch('force_high_performance_gpu');app.setAppUserModelId('masaustu.arkadasim');
 const DOS=()=>path.join(app.getPath('userData'),'ayar.json');
-const VARS={tur:'keci',ilerleme:{},boy:1,hareket:'normal',resim:true,pencere:true,hafif:false,tamGizle:true,ekranGez:true,onde:false,adlar:{},renkler:{},merak:true,yatak:true,yataklar:{},oto:true,goster:true};
+const VARS={tur:'keci',ilerleme:{},boy:1,hareket:'normal',resim:true,pencere:true,hafif:false,tamGizle:true,ekranGez:true,onde:false,adlar:{},renkler:{},bakim:true,merak:true,yatak:true,yataklar:{},oto:true,goster:true};
 let ayar={...VARS},pet,pano,simge,okuyucu,tam=false,sonDurum=null,sonMasa=null,kapaniyor=false,yaz=0,panoKapandi=0;
 function oku(){try{ayar={...VARS,...JSON.parse(fs.readFileSync(DOS(),'utf8'))}}catch{}}
 function kaydet(){clearTimeout(yaz);yaz=setTimeout(simdiYaz,400)}

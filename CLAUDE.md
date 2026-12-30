@@ -9,7 +9,7 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 ## Değişiklik ve yayın
 1. `bash kaynak/derle.sh`
 2. Dene: `kaynak/dene*.js` sahte masaüstü denemeleridir (Linux'ta electron + xvfb, `PET_DENE=<dosya>`; iki ekran için `PET_EKRAN`).
-3. `python3 kaynak/yayin.py 1.0.14 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
+3. `python3 kaynak/yayin.py 1.0.15 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
 4. main dalına göndermek YAYINDIR: panodaki düğme herkese bu sürümü verir. Kullanıcı istemeden gönderme.
 
 ## Bilinmesi gerekenler
@@ -23,3 +23,4 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 - Dosyalara asla dokunulmaz: klasörü "karıştırması" yalnız görüntüdür (kullanıcının isteği). Sallanan simge, gerçek simgenin üstüne çizilen kopyadır.
 - Kullanıcının ileriye dönük fikri: aile mantığı (birden çok pet). Şimdilik tek pet.
 - Renkler: `kaynak/3b/renk.js`. Yeni renk eklenince `node kaynak/portre.js <klasör>` ve `python3 kaynak/portre.py <klasör>` ile portresi üretilir, `uygulama/pano.html` içindeki RENK listesine de adı yazılır (`dene17.js` eşleşmeyi denetler).
+- Bakım: `kaynak/bakim.js` (ihtiyaçlar, mama, fırça, küsme). Sayfaya bağlandığı yerler `kaynak/bakim_yama.json`. Kural: pet küser ama asla ölmez; uygulama kapalıyken ihtiyaçlar 35'in altına düşmez.

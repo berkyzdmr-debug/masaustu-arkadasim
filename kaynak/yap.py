@@ -8,7 +8,7 @@ def kes(a,b,y):
     global t
     i=t.index(a);j=t.index(b,i);t=t[:i]+y+t[j:]
 i=t.index('<style>');j=t.index('</head>')
-t=t[:i]+"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:\"><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas,#go{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#c{display:block;touch-action:none;user-select:none;pointer-events:auto;will-change:auto}#yb,#yo{opacity:0;transition:opacity .25s}#go{width:100px;height:24px;margin:-12px 0 0 -50px;background:radial-gradient(closest-side,rgba(8,20,26,.5),rgba(8,20,26,.28) 55%,transparent)}</style>"+t[j:]
+t=t[:i]+"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:\"><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas,#go,#fik,#mak{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#c{display:block;touch-action:none;user-select:none;pointer-events:auto;will-change:auto}#yb,#yo{opacity:0;transition:opacity .25s}#go{width:100px;height:24px;margin:-12px 0 0 -50px;background:radial-gradient(closest-side,rgba(8,20,26,.5),rgba(8,20,26,.28) 55%,transparent)}</style>"+t[j:]
 i=t.index('<div id="ust">');j=t.index('<script>',i);t=t[:i]+t[j:]
 i=t.index('<canvas id="c"');t=t[:i]+'<div id="res"></div><div id="go"></div><img id="sal" alt="" style="display:none;position:absolute;left:0;top:0;transform-origin:50% 90%;pointer-events:none"><canvas id="yb" class="yk"></canvas><canvas id="u"></canvas><canvas id="yo" class="yk"></canvas><canvas id="oyk" style="display:none"></canvas>'+t[i:]
 r('<script>"use strict"','<script>window.DOGRUDAN=1;"use strict"') if '<script>"use strict"' in t else r('<script>var U3=','<script>window.DOGRUDAN=1;var U3=') if '<script>var U3=' in t else (_ for _ in ()).throw(SystemExit(t[t.index('<script>'):][:80]))
@@ -107,7 +107,7 @@ function dongu(z){if(window.DUR){son=z;setTimeout(()=>requestAnimationFrame(dong
  if(hed===60&&ara1<400){olc.push(ara1);if(olc.length>=50){const o=olc.sort((a,b)=>a-b)[35];olc=[];if(o>25&&KALITE>0){KALITE--;U3.kalite(KALITE);window.kopru?.yolla('tani',taniMetni())}}}
  adim(Math.min(.05,ara1/1000||0));kare()}requestAnimationFrame(dongu);
 const taniMetni=()=>({fps:gosterFps,kal:KALITE,kart:UC?U3.kart().replace(/^ANGLE \\\\(|\\\\)$/g,'').slice(0,80):'2B'});setInterval(()=>{if(!window.DUR&&!ORTU)window.kopru?.yolla('tani',taniMetni())},5000);""")
-i=t.index("/* ---- yönetim ---- */");t=t[:i]+open('oyuncak.js').read()+t[i:];kes('function*uyuS(){','\n','');t=t.replace('/* ---- yönetim ---- */',open('yatak.js').read()+open('merak.js').read()+open('fare.js').read()+'/* ---- yönetim ---- */',1)
+i=t.index("/* ---- yönetim ---- */");t=t[:i]+open('oyuncak.js').read()+t[i:];kes('function*uyuS(){','\n','');t=t.replace('/* ---- yönetim ---- */',open('yatak.js').read()+open('merak.js').read()+open('fare.js').read()+open('bakim.js').read()+'/* ---- yönetim ---- */',1)
 r("topAdim();if(p.mod==='tut')","topAdim();oyAdim();if(p.mod==='tut')")
 r("SEN={parkur:parkurS,","SEN={oyuncak:oynaS,parkur:parkurS,")
 r("GEREK={ciz:0,","GEREK={oyuncak:0,ciz:0,")
@@ -153,5 +153,8 @@ r("(CIZSIN?['ciz']:[]),","(CIZSIN?['ciz']:[]),...(yer.some(y=>y.w0)?['pencere','
 r("else{x.fillStyle=q.kar?","else if(q.kagit!==undefined){x.save();x.translate(q.x,q.y);x.rotate(q.kagit+t*5);x.scale(1,Math.cos(t*7+q.kagit));x.fillStyle=q.renk;x.fillRect(-7,-9,14,18);x.fillStyle='rgba(60,80,110,.35)';for(const v of[-5,-1,3])x.fillRect(-4,v,8,1.4);x.restore()}else{x.fillStyle=q.kar?")
 r("function sifirla(){","function sifirla(){salla(0,0);")
 r("function karar(){if(p.yer&&p.yer.w0","function karar(){if(p.kovala){const e=performance.now()-p.kovala<6000&&oy&&!oy.el&&oy.tur===TR;p.kovala=0;if(e){sifirla();return yakalaS()}}if(olayVar()&&!p.birakti){sifirla();return merakS()}if(!p.birakti&&!oy&&!(p.yer&&p.yer.yv)&&sekerleme()){sifirla();p.son1='uyu';return uyuS(R(130,210))}if(p.yer&&p.yer.w0")
+# bakım sisteminin sayfaya bağlandığı yerler
+import json
+for a_,b_ in json.load(open('bakim_yama.json')):r(a_,b_)
 open('../uygulama/pet.html','w').write(t)
 s=re.findall(r'<script>(.*?)</script>',t,re.S)[-1];open('3b/kontrol.js','w').write(s)

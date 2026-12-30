@@ -1,0 +1,82 @@
+[
+ [
+  "<canvas id=\"oyk\" style=\"display:none\"></canvas>",
+  "<canvas id=\"mak\" class=\"yk\" style=\"display:none\"></canvas><canvas id=\"oyk\" style=\"display:none\"></canvas><canvas id=\"fik\" class=\"yk\" style=\"display:none\"></canvas>"
+ ],
+ [
+  "function kazan(n,sure){",
+  "function kazan(n,sure){if(!sure&&p.istek)nes(n*3.2);if(sure)n*=buyuHiz();"
+ ],
+ [
+  "ILER[TR]=[SV,Math.round(XP)];",
+  "ILER[TR]=[SV,Math.round(XP),ihtYaz()];"
+ ],
+ [
+  "oyVar:!!oy,",
+  "oyVar:!!oy,iht:BAKIM?ihtYaz():null,kus:kus(),"
+ ],
+ [
+  "[SV,XP]=ILER[k]||[0,0];B.kuy=[];",
+  "[SV,XP]=ILER[k]||[0,0];ihtYukle((ILER[k]||[])[2]);bal=null;mama&&mamaKaldir();B.kuy=[];"
+ ],
+ [
+  "[SV,XP]=ILER[TR]||[0,0];p.yas=kendi();",
+  "[SV,XP]=ILER[TR]||[0,0];ihtYukle((ILER[TR]||[])[2]);p.yas=kendi();"
+ ],
+ [
+  "YATVAR=a.yatak!==false;{",
+  "YATVAR=a.yatak!==false;BAKIM=a.bakim!==false;if(!BAKIM)bal=null;{"
+ ],
+ [
+  "topAdim();oyAdim();",
+  "topAdim();oyAdim();mamaAdim();"
+ ],
+ [
+  "resimler();yatCiz();keci();oyCiz();",
+  "resimler();yatCiz();keci();oyCiz();mamaCiz();"
+ ],
+ [
+  "alev.length||yazi.length",
+  "bal||alev.length||yazi.length"
+ ],
+ [
+  "if(fx)efekt();",
+  "if(fx){efekt();balCiz()}"
+ ],
+ [
+  "if(k==='yatakgel'){",
+  "if(kus()&&!['mama','oyna','oyuncak','uyu','tara','sil','bastan','yatakgel'].includes(k)&&p.mod!=='tut'){if(!p.hava)basla(hayirS);return}if(k==='mama'||k==='oyna'||k==='tara'){if(p.mod==='tut'||p.hava||p.gec)return;k==='mama'?mamaVer():k==='oyna'?oyna():basla(taraS);p.istek=1;return}if(k==='yatakgel'){"
+ ],
+ [
+  "SV=0;XP=0;basla(function*(){p.yas='';",
+  "SV=0;XP=0;ihtYukle();basla(function*(){p.yas='';"
+ ],
+ [
+  "if(yatTutulur(e)){",
+  "if(balUst(e)){balTikla();return}if(mamaUst(e)&&!ustunde(e)){mama.el=1;mama.vy=0;mama.s=90;if(!p.hava)basla(yemekS);return}if(yatTutulur(e)){"
+ ],
+ [
+  "if(yt&&yt.el)yatTasi(e.clientX);const u=",
+  "if(mama&&mama.el){mama.x=kis(e.clientX,30,W-30);mama.y=kis(e.clientY+20*S(),50,ZEMIN)}if(yt&&yt.el)yatTasi(e.clientX);const u=balUst(e)||mamaUst(e)||!!(mama&&mama.el)||"
+ ],
+ [
+  "if(yt&&yt.el){yatBirak();return}",
+  "if(mama&&mama.el){mama.el=0;mama.vy=0;return}if(yt&&yt.el){yatBirak();return}"
+ ],
+ [
+  "if(bas||oy&&oy.el||yt&&yt.el||ac)M(e)",
+  "if(bas||oy&&oy.el||yt&&yt.el||mama&&mama.el||ac)M(e)"
+ ],
+ [
+  "(yatUst({clientX:son[0],clientY:son[1]})||",
+  "(yatUst({clientX:son[0],clientY:son[1]})||balUst({clientX:son[0],clientY:son[1]})||mamaUst({clientX:son[0],clientY:son[1]})||"
+ ],
+ [
+  "if(olayVar()&&!p.birakti)",
+  "if(kus()&&!p.birakti&&!mama&&Math.random()<.8){sifirla();return kusS()}if(BAKIM&&IHT.u<20&&!p.birakti&&!(p.yer&&p.yer.yv)&&Math.random()<.6){sifirla();p.son1='uyu';return uyuS(R(90,150))}if(olayVar()&&!p.birakti)"
+ ],
+ [
+  "function sifirla(){salla(0,0);",
+  "function sifirla(){salla(0,0);if(firca){firca=null;FIK.style.display='none'}"
+ ]
+]

@@ -25,7 +25,7 @@ function*fareOyunS(){yas(kendi());if(!fareHedef(600)){p.yr=.25;yield*bekle(1);p.
  p.bak=null;p.goz='mutlu';yield*otur(1.1);p.goz=null;kazan(3)}
 /* fareyi petin yakınında hızlıca sallarsan oyuna çağırırsın */
 function fareIzle(X,Y){const T=performance.now(),d=X-(fareIzle.x??X);if(fareIzle.x===undefined||Math.abs(d)>3||Math.abs(Y-(fareIzle.y??Y))>3)fareT=T;fareIzle.x=X;fareIzle.y=Y;if(Math.abs(d)>7){const y=Math.sign(d);if(y!==fareIzle.s){fareIzle.s=y;sars.push(T)}}sars=sars.filter(q=>T-q<1100);
- if(sars.length>=6&&!bas&&!(oy&&oy.el)&&!(yt&&yt.el)&&Math.hypot(X-p.x,Y-(p.y-50*S()))<330*S()&&!ustunde({clientX:X,clientY:Y})&&!p.hava&&!p.gec&&!p.merakta&&!p.kalem&&!p.fareOy&&['dur','otur','uyu'].includes(p.mod)){sars=[];p.fareOy=1;p.istek=1;basla(function*(){p.fareOy=1;p.istek=1;yield*fareOyunS()})}
+ if(sars.length>=6&&!bas&&!(oy&&oy.el)&&!(yt&&yt.el)&&Math.hypot(X-p.x,Y-(p.y-50*S()))<330*S()&&!ustunde({clientX:X,clientY:Y})&&!p.hava&&!p.gec&&!p.merakta&&!p.kalem&&!p.fareOy&&!mesgul()&&['dur','otur','uyu'].includes(p.mod)){sars=[];p.fareOy=1;p.istek=1;basla(function*(){p.fareOy=1;p.istek=1;yield*fareOyunS()})}
  /* balona hızlı değersen iter */
  if(oy&&oy.tur==='panda'&&!oy.el&&fareIzle.t){const g=Math.max(8,T-fareIzle.t)/1000,vx=d/g,vy=(Y-(fareIzle.py??Y))/g;if(Math.hypot(vx,vy)>420&&Math.hypot(X-oy.x,Y-oy.y)<oy.f.r*S()*1.35){oy.vx=kis(vx*.45,-420,420);oy.vy=kis(vy*.45,-380,250)}}fareIzle.t=T;fareIzle.py=Y}
 /* fare yanında durunca: dokunur, uzanır, tırmanmaya çalışır, bazen asılır kalır */
@@ -40,7 +40,7 @@ function*dokunS(){yas(kendi());p.fareOy=1;p.istek=1;const s=S();let h=yanAcik();
    if(as){yield*asilS();yield*bekle(.4);break}else yield*bekle(.3)}}
  p.bak=null;p.goz='mutlu';p.sev=.7;yield*otur(1);p.goz=null;kazan(2);dokunT=performance.now();ulasF=fareT;ulasT=dokunT}
 let dokunT=0;
-setInterval(()=>{if(!window.hazir||window.DUR||ORTU||oy||bas||yt&&yt.el||p.hava||p.gec||p.merakta||p.fareOy||p.kalem||p.kovala||!['dur','otur'].includes(p.mod)||p.yer&&p.yer.yv)return;const T=performance.now();if(T-dokunT<5000||T-fareT<650||T-fareT>20000||!window.yakAc||!yanAcik()||ustunde({clientX:fare.x,clientY:fare.y}))return;dokunT=T;basla(dokunS)},250);
+setInterval(()=>{if(!window.hazir||window.DUR||ORTU||oy||bas||yt&&yt.el||p.hava||p.gec||p.merakta||p.fareOy||p.kalem||p.kovala||mesgul()||!['dur','otur'].includes(p.mod)||p.yer&&p.yer.yv)return;const T=performance.now();if(T-dokunT<5000||T-fareT<650||T-fareT>20000||!window.yakAc||!yanAcik()||ustunde({clientX:fare.x,clientY:fare.y}))return;dokunT=T;basla(dokunS)},250);
 /* fareni bir yerde bırakınca ona ulaşmaya çalışır: yaklaşır, tırmanır, gitgide yükseğe sıçrar */
 let ulasF=0,ulasT=-1e9;
 function*ulasS(){yas(kendi());p.fareOy=1;p.istek=1;const s=S();if(fare.x>W+4||fare.x<-4){const y=fare.x>0?1:-1;if(!(y>0?KOMSU.sag:KOMSU.sol))return;yield*gecS(y,1);p.fareOy=1;yield*bekle(.5)}
@@ -51,4 +51,4 @@ function*ulasS(){yas(kendi());p.fareOy=1;p.istek=1;const s=S();if(fare.x>W+4||fa
  if(yanAcik()){yield*dokunS();return}
  for(const k of[.35,.66,1]){h=nerede();if(!h||!p.yer)break;const y=p.yer,X=y.z?kis(h.x,50,W-50):kis(h.x,y.x+10,y.x+y.w-10);yield*don(X>=p.x?1:-1);p.mod='comel';p.kip=1;p.bak=[h.x,h.y];yield*bekle(.35+k*.55);p.kip=0;if(!yer.includes(y))break;let as=0;const z=zipla(X,y.y,y,{bek:.1,tep:kis((p.y-h.y-50*OL())*k,50*s,Math.max(60*s,p.y-96*s))});while(!z.next().done){const f=nerede();if(f&&Math.hypot(f.x-p.x,f.y-(p.y-72*OL()))<46*s){as=1;break}yield}if(as){yield*asilS();break}p.mod='otur';h=nerede();if(h)p.bak=[h.x,h.y];p.yr=-.15;yield*bekle(.55);p.yr=0}
  p.bak=null;p.goz='mutlu';p.sev=.8;yield*otur(1.3);p.goz=null;kazan(3);ulasF=fareT;ulasT=performance.now()}
-setInterval(()=>{if(!window.hazir||window.DUR||ORTU||oy||bas||yt&&yt.el||p.hava||p.gec||p.merakta||p.fareOy||p.kalem||p.kovala||!['dur','otur'].includes(p.mod)||p.yer&&p.yer.yv||!window.yakAc||!fareT)return;const T=performance.now(),b=HAREKET==='sakin'?20000:HAREKET==='yaramaz'?4000:7000;if(T-fareT<b||T-fareT>1.2e6||ulasF===fareT&&T-ulasT<240000)return;if((fare.x>W+4||fare.x<-4)&&!(fare.x>0?KOMSU.sag:KOMSU.sol))return;ulasF=fareT;ulasT=T;basla(ulasS)},600);
+setInterval(()=>{if(!window.hazir||window.DUR||ORTU||oy||bas||yt&&yt.el||p.hava||p.gec||p.merakta||p.fareOy||p.kalem||p.kovala||mesgul()||!['dur','otur'].includes(p.mod)||p.yer&&p.yer.yv||!window.yakAc||!fareT)return;const T=performance.now(),b=HAREKET==='sakin'?20000:HAREKET==='yaramaz'?4000:7000;if(T-fareT<b||T-fareT>1.2e6||ulasF===fareT&&T-ulasT<240000)return;if((fare.x>W+4||fare.x<-4)&&!(fare.x>0?KOMSU.sag:KOMSU.sol))return;ulasF=fareT;ulasT=T;basla(ulasS)},600);

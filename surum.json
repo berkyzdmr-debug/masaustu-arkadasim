@@ -1,9 +1,9 @@
 {
- "surum": "1.0.13",
+ "surum": "1.0.14",
  "altyapi": "45.8.3",
  "yenilik": [
-  "31 renk ve cins: siyam, üç renkli, kar tilkisi, kırmızı panda…",
-  "Bıraktığın fareye ulaşmaya çalışıyor"
+  "Bakım: mama ver, oyna, uyut, fırçala",
+  "İyi bakınca daha hızlı büyüyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -14,11 +14,11 @@
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
   "kopru.js": "0ae48042cd6b31dae169aa5e6821aaa39154a7984aa11d98b1bac0b98114f5a6",
-  "main.js": "f66fb6c40be5b851b955e6ca7a2bea0949a899c5d0e797ca5efcd18aac51bb12",
-  "masa.exe": "6f41a9529e8e640e1a686507db5e48d72b46a17d44dbdb7e8a25f51d8c5868de",
-  "package.json": "fa1058b4a4af726a9c2f534701b57d2818a5c5326256e4b1dd044e7a6834abca",
-  "pano.html": "cd8765f2727c3c2b85b960a46d456e5c70c92aea19acfb9fc0d32193957d57da",
-  "pet.html": "6a12b1dfea4b006a274b15239c5046dc019735768960ac64aaccaa0a71604795",
+  "main.js": "8e7d855f6c79b724343f3c998b856becfe131f7b7c7d30bc343a3b994df75651",
+  "masa.exe": "8d0f1c1e948e74429d9b6ab0ca5f628551aeaeadc896c1459927f8c65a3c74d3",
+  "package.json": "3d84cb30df47a73d2f91cfe76f0ede40d540fc89b51c2ebd89815a57b49fb6b3",
+  "pano.html": "519ed74778c1260545e03f0c3cc4c11043ec4128acbd154f01ce704ddace0c3d",
+  "pet.html": "bd98e343665955273414031c08b0154141e25260b8e9006523eb1d7b06a337ba",
   "r_ejder_altin.png": "4391d1a2d471698aa9b2dee6b8a0857f12bbc8f5199970b9fbf6353d7c9d8268",
   "r_ejder_buz.png": "ba8f8d889310601c1fb3dfb5c3829808feef6a588989c0beb29b9497457a33e4",
   "r_ejder_kizil.png": "a5ab92d4c4bd673e1f91abba5415fd8c217177bfc9d616e445cf0c23a3ed3049",
