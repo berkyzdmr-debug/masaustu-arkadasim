@@ -73,11 +73,17 @@ function cerceve(){let k=document.getElementById('cer');if(!k){k=document.create
 function turSec(k){if(!TUR[k])return;if(k!==TR){TR=k;[SV,XP]=ILER[k]||[0,0];B.kuy=[];p.yas='';puf(p.x,p.y-45*S(),24,1.6);basla(function*(){yas(kendi());p.sev=1.5;yield*otur(.9)})}ciz_ust()}
 const K=window.kopru;if(K){K.dinle('ayar',a=>{BUYUT=kis(+a.boy||1,.5,2);CIZSIN=!!a.resim;PENCEREDE=!!a.pencere;HAREKET=a.hareket;KARE=a.hafif?30:60;if(!window.hazir){ILER=a.ilerleme||{};TR=TUR[a.tur]?a.tur:'keci';[SV,XP]=ILER[TR]||[0,0];p.yas=kendi();A={...YAS[p.yas]};p.x=W*.7;p.y=-60;p.hava=true;p.yer=null;p.vx=-60;p.vy=0;window.hazir=1;basla(function*(){yield*otur(1)});ciz_ust()}else turSec(a.tur)});
  K.dinle('masa',m=>{if(window.hazir)masaGeldi(m)});K.dinle('dur',v=>{window.DUR=v?1:0;if(v)x.clearRect(0,0,W,H)});
- K.dinle('komsu',k=>KOMSU=k||KOMSU);K.dinle('geldin',v=>{window.geldi=v;if(v.komsu)KOMSU=v.komsu;if(v.fx!==undefined)fare={x:v.fx,y:v.fy};if(v.tut&&!v.iptal){const k=()=>{if(innerWidth!==v.W&&k.n++<20)return setTimeout(k,16);boyut();yer=[yer[0]];p.gec=0;if(bas){p.x=kis(v.fx+bas.dx,40,W-40);p.y=kis(v.fy+bas.dy,90,ZEMIN)}};k.n=0;k()}});
+ K.dinle('komsu',k=>KOMSU=k||KOMSU);K.dinle('geldin',v=>{window.geldi=v;gecti=1;if(!v.iptal){let n=0;const b=()=>{if(innerWidth!==v.W&&n++<15)return setTimeout(b,16);let r=4;const s=()=>--r?requestAnimationFrame(s):(x.clearRect(0,0,W,H),kare(),window.kopru?.yolla('cizildi'));s()};setTimeout(b,16)}if(v.komsu)KOMSU=v.komsu;if(v.fx!==undefined)fare={x:v.fx,y:v.fy};if(v.tut&&!v.iptal){const k=()=>{if(innerWidth!==v.W&&k.n++<20)return setTimeout(k,16);boyut();yer=[yer[0]];p.gec=0;if(bas){p.x=kis(v.fx+bas.dx,40,W-40);p.y=kis(v.fy+bas.dy,90,ZEMIN)}};k.n=0;k()}});
  K.dinle('hareket',k=>{if(k.startsWith('gecgel')){const yn=+k.split(':')[1]||1;basla(function*(){yield*gecS(yn,1);yield*yaninaS()});p.istek=1;return}if(k==='sil'){resim=p.kalem?[p.r]:[];return}if(k==='bastan'){ILER[TR]=[0,0];SV=0;XP=0;basla(function*(){p.yas='';yas('bebek');yield*otur(1)});ciz_ust();return}if(!SEN[k]||!acik(k)||p.mod==='tut'||(k==='pipo'&&p.mod==='koltuk'))return;p.son1=k;p.dinlendi=0;basla(SEN[k]);p.istek=1})}
 /* tutulduğu ve uçtuğu sürece en önde */
 function tutBasla(){if(!window.tutus){window.tutus=1;ORTU=0;window.kopru?.yolla('tutus',1)}}
-setInterval(()=>{if(window.tutus&&!bas&&p.mod!=='tut'&&!p.hava&&!(oy&&oy.el)){window.tutus=0;window.kopru?.yolla('tutus',0)}if(window.ustu)window.kopru?.yolla('tikla',true)},400);
+/* ekran değişince basamakları yeniden iste; arada bir de tazele */
+let gecti=0,taze=0;setInterval(()=>{if(gecti&&!p.gec){gecti=0;window.kopru?.yolla('masaIste')}else if(++taze%8===0&&!window.DUR&&!p.gec)window.kopru?.yolla('masaIste')},350);
+setInterval(()=>{if(window.tutus&&!bas&&p.mod!=='tut'&&!p.hava&&!(oy&&oy.el)){window.tutus=0;window.kopru?.yolla('tutus',0)}},400);
+/* fare bilgisi okuyucudan gelir: pencere arkadayken de tutma, taşıma, bırakma şaşmaz */
+{const M=c['onpointermove'],D=c['onpointerdown'],U=c['onpointerup'];let son=null,b0=0;c['onpointermove']=e=>{if(!window.yf)M(e)};c['onpointerdown']=e=>{if(!window.yf)D(e)};c['onpointerup']=e=>{if(!window.yf)U(e)};c['onpointercancel']=e=>{if(!window.yf)U(e)};
+ window.fareGeldi=f=>{if(!f){if(bas||oy&&oy.el)U({});window.yf=0;b0=0;return}window.yf=1;const[X,Y,b,ac]=f,e={clientX:X,clientY:Y,pointerId:-1};son=f;if(b&&!b0&&ac&&window.hazir&&!window.DUR)D(e);if(bas||oy&&oy.el||ac)M(e);else{fare={x:X,y:Y,t:performance.now()};if(window.ustu){window.ustu=false;window.kopru?.yolla('tikla',false)}}if(!b&&b0)U(e);b0=b};
+ setInterval(()=>{if(window.yf&&son&&!bas&&!(oy&&oy.el)&&!window.DUR){const u=!!son[3]&&(ustunde({clientX:son[0],clientY:son[1]})||!!oyUst({clientX:son[0],clientY:son[1]}));if(u!==!!window.ustu){window.ustu=u;window.kopru?.yolla('tikla',u)}}},120)}
 setInterval(()=>{if(!window.DUR&&window.hazir){sevgi=Math.min(40,sevgi+4);kazan(4,1)}},60000);
 </script></body></html>
 """
@@ -113,7 +119,7 @@ r("ozel:HUY[TR][0],","ozel:HUY[TR][0],oyAd:OYAD[TR],oyVar:!!oy,")
 r("KARE=a.hafif?30:60;","KARE=a.hafif?30:60;if(UC&&a.hafif&&KALITE>1){KALITE=1;U3.kalite(1)}else if(UC&&a.hafif===false&&window.hafifti){KALITE=2;U3.kalite(2)}window.hafifti=a.hafif;")
 # pencereler petin önündeyse örtü denetimi
 r("window.simUst=ustu;","window.simUst=ustu;const ort=(X,Y)=>(m.p||[]).some((q,i)=>(i===0||q.z)&&X>q.x&&X<q.x2&&Y>=q.y&&Y<q.y2);ORTU=window.ONDE||m.on||window.tutus||p.hava||p.mod==='tut'?0:(()=>{const s=S()*1.3,n=[[0,-10],[-45,-60],[45,-60],[0,-60],[-45,-12],[45,-12],[0,-120],[-80,-30],[80,-30]];const o=n.every(q=>{const X=p.x+q[0]*s,Y=p.y+q[1]*s;return X<0||X>=W||Y<0||Y>=H||ort(X,Y)});if(o)return 1;return 0})();")
-r("K.dinle('komsu',","K.dinle('goster',()=>{window.goster=performance.now()+8000;cerceve();setTimeout(()=>{document.getElementById('cer')?.remove()},8000)});K.dinle('onde',v=>{window.ONDE=v;if(v)ORTU=0});K.dinle('komsu',")
+r("K.dinle('komsu',","K.dinle('fare',f=>window.fareGeldi(f));K.dinle('goster',()=>{window.goster=performance.now()+8000;cerceve();setTimeout(()=>{document.getElementById('cer')?.remove()},8000)});K.dinle('onde',v=>{window.ONDE=v;if(v)ORTU=0});K.dinle('komsu',")
 # fırlatınca hızını koruyup öbür ekrana uçar; komşu ekran yoksa kenardan seker
 kes("function*dusS(){","y??=yer[0];","""function*dusS(){p.hava=true;p.yer=null;p.mod='dur';let y=null;for(let k=0;k<6;k+=DT){yield;const y0=p.y;p.vy+=YCK()*DT;p.x+=p.vx*DT;p.y+=p.vy*DT;const yn=p.x>W-40?1:p.x<40?-1:0;
   if(yn&&p.vx*yn>0){if(yn>0?KOMSU.sag:KOMSU.sol){if(yn>0?p.x>W+34*S():p.x<-34*S()){window.geldi=null;p.gec=1;window.kopru?.yolla('gec',{yon:yn,uc:1});for(let q=0;q<1.5&&!window.geldi;q+=DT)yield;const v=window.geldi||{iptal:1};if(v.iptal){p.x=yn>0?W-42:42;p.vx*=-.5}else{for(let q=0;q<1&&innerWidth!==v.W;q+=DT)yield;yer=[yer[0]];boyut();resim=[];B.kuy=[];p.x=yn>0?-34*S():W+34*S();p.y=kis(p.y+(v.dy||0),60,ZEMIN-2)}p.gec=0;continue}}else{p.x=yn>0?W-40:40;p.vx*=-.5;B.vsq=2}}
@@ -125,5 +131,6 @@ r(".filter(q=>q.dy<=330*s&&(bu.z||q.dx<=430*s));if(!ad.length)break;",".filter(q
 r("p.x=kis(e.clientX+bas.dx,40,W-40);p.y=kis(e.clientY+bas.dy,90,ZEMIN)","p.x=kis(e.clientX+bas.dx,16,W-16);p.y=kis(e.clientY+bas.dy,46,ZEMIN)")
 r("y.y>105*S()&&yolBul","y.y>80*S()&&yolBul");r("q.y>80*s&&yer.includes","q.y>80*s&&yer.includes") if 0 else None
 r("n.style.cssText='position:absolute;left:50%","k.style.boxShadow='inset 0 0 0 4px #ff6f7d';n.textContent+=` · alan ${W}×${H}`;n.style.cssText='position:absolute;left:50%")
+t=t.replace('c.setPointerCapture(e.pointerId)','e.pointerId>=0&&c.setPointerCapture(e.pointerId)')
 open('../uygulama/pet.html','w').write(t)
 s=re.findall(r'<script>(.*?)</script>',t,re.S)[-1];open('3b/kontrol.js','w').write(s)

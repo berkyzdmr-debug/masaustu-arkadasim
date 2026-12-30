@@ -4,6 +4,7 @@
 #define _UNICODE
 #define _WIN32_WINNT 0x0A00
 #include <windows.h>
+#include <mmsystem.h>
 #include <dwmapi.h>
 #include <shlobj.h>
 #include <exdisp.h>
@@ -39,6 +40,8 @@ static string Gezgin(){if(!gor&&!Baglan())return "";int n=0;HRESULT h=gor->ItemC
 static HWND Liste(){const wchar_t*k[]={L"Progman",L"WorkerW"};for(auto s:k){HWND h=0;while((h=FindWindowExW(0,h,s,0))){HWND d=FindWindowExW(h,0,L"SHELLDLL_DefView",0);if(!d){HWND w=0;while(!d&&(w=FindWindowExW(h,w,L"WorkerW",0)))d=FindWindowExW(w,0,L"SHELLDLL_DefView",0);}if(d){HWND l=FindWindowExW(d,0,L"SysListView32",0);if(l)return l;}}}return 0;}
 static string Erisim(HWND l){if(!l){hata+=" er-listeyok";return "";}IAccessible*a=0;HRESULT h=AccessibleObjectFromWindow(l,(DWORD)OBJID_CLIENT,IID_IAccessible,(void**)&a);if(FAILED(h)||!a){hata+=" er-"+Hx(h);return "";}long n=0;a->get_accChildCount(&n);string s;int k=0;for(long i=1;i<=n&&i<=400;i++){VARIANT v;VariantInit(&v);v.vt=VT_I4;v.lVal=i;long x,y,w,t;if(a->accLocation(&x,&y,&w,&t,v)!=S_OK||w<8||t<8||w>400)continue;if(k++)s+=",";s+="["+S(x)+","+S(y)+","+S(Acik(x+w/2,y+20))+","+S(w)+"]";}birak(a);if(!k)hata+=" er-bos"+S(n);return s;}
 static string Simgeler(HWND zor){hata="";yontem="gz";string s=zor?"":Gezgin();if(s.empty()){yontem="er";s=Erisim(zor?zor:Liste());}else hata="";if(s.empty())yontem="";else hata="";return "{\"i\":["+s+"],\"y\":\""+yontem+"\",\"h\":\""+hata+"\"}";}
-int WINAPI WinMain(HINSTANCE,HINSTANCE,LPSTR,int){int n=0;LPWSTR*a=CommandLineToArgvW(GetCommandLineW(),&n);benim=n>1?(DWORD)_wtol(a[1]):0;bool sim=n>2&&a[2][0]=='i',tek=n>3;HWND zor=n>4?(HWND)(intptr_t)_wtoi64(a[4]):0;
+/* ---- fare: yeri, sol düğme, altındaki yer masaüstü ya da biz mi. Yalnız değişince yazar ---- */
+static string Fare(){POINT p={0,0};GetCursorPos(&p);int t=GetSystemMetrics(SM_SWAPBUTTON)?VK_RBUTTON:VK_LBUTTON;bool b=(GetAsyncKeyState(t)&0x8000)!=0;return "{\"f\":["+S(p.x)+","+S(p.y)+","+(b?"1":"0")+","+S(Acik(p.x,p.y)==2?1:0)+"]}";}
+int WINAPI WinMain(HINSTANCE,HINSTANCE,LPSTR,int){int n=0;LPWSTR*a=CommandLineToArgvW(GetCommandLineW(),&n);benim=n>1?(DWORD)_wtol(a[1]):0;bool sim=n>2&&a[2][0]=='i',fareK=n>2&&a[2][0]=='f',tek=n>3;HWND zor=n>4?(HWND)(intptr_t)_wtoi64(a[4]):0;
  typedef BOOL(WINAPI*DF)(HANDLE);DF f=(DF)(void*)GetProcAddress(GetModuleHandleW(L"user32"),"SetProcessDpiAwarenessContext");if(!f||!f((HANDLE)-4))SetProcessDPIAware();SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX);HANDLE an=benim?OpenProcess(SYNCHRONIZE,FALSE,benim):0;
- if(sim)CoInitializeEx(0,COINIT_APARTMENTTHREADED);else if(benim)CreateThread(0,0,Emir,0,0,0);string son;for(;;){string y=sim?Simgeler(zor):Pencereler();if(y!=son){son=y;Yaz(y);}if(tek)return 0;DWORD b=sim?2500:200;if(an){if(WaitForSingleObject(an,b)==WAIT_OBJECT_0)return 0;}else Sleep(b);MSG m;while(PeekMessageW(&m,0,0,0,PM_REMOVE))DispatchMessageW(&m);}}
+ if(fareK)timeBeginPeriod(5);if(sim)CoInitializeEx(0,COINIT_APARTMENTTHREADED);else if(benim&&!fareK)CreateThread(0,0,Emir,0,0,0);string son;for(;;){string y=fareK?Fare():sim?Simgeler(zor):Pencereler();if(y!=son){son=y;Yaz(y);}if(tek)return 0;DWORD b=fareK?12:sim?2500:200;if(an){if(WaitForSingleObject(an,b)==WAIT_OBJECT_0)return 0;}else Sleep(b);MSG m;while(PeekMessageW(&m,0,0,0,PM_REMOVE))DispatchMessageW(&m);}}
