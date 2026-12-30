@@ -140,7 +140,7 @@ r("c.onpointerup=c.onpointercancel=()=>{","c.onpointerup=c.onpointercancel=()=>{
 r("p.vx=a;p.vy=b;p.sen=dusS()","p.vx=a;p.vy=b;p.birakti=1;p.sen=dusS()")
 r("function karar(){","function karar(){if(p.yer&&p.yer.yv){sifirla();return yataktanCik()}if(p.birakti){p.birakti=0;if(YATVAR&&UC&&YAT.burada&&p.yer&&p.yer.z&&Math.abs(p.x-yatX())<62*S()){sifirla();p.son1='uyu';return uyuS()}}")
 r("if(h)yield*dusS();yield*g()","if(h)yield*dusS();if(p.yer&&p.yer.yv&&g!==oksaS&&g!==uyuS)yield*yataktanCik();yield*g()")
-r("istek:0,gec:0,","istek:0,gec:0,yatGit:0,merakta:0,fareOy:0,asili:0,")
+r("istek:0,gec:0,","istek:0,gec:0,yatGit:0,uykuda:0,merakta:0,fareOy:0,asili:0,")
 r("if(k==='oyuncak'){","if(k==='yatakgel'){YAT.x=p.x/W;yatKaydet();return}if(k==='oyuncak'){")
 r("function*parkurS(){",'''/* açık pencerenin üst kenarında gezer, oturur, aşağı bakar */
 function*kenardaGez(){const h=p.yer;if(!h||!h.w0)return;for(let i=0;i<2+Math.random()*3;i++){if(p.yer!==h||!yer.includes(h))return;const a=h.x+34,b=h.x+h.w-34;yield*git(R(a,b),R(44,72));if(p.yer!==h)return;if(Math.random()<.55){p.mod='otur';p.bak=[p.x+p.yon*90*S(),p.y+170*S()];p.ye=7;yield*bekle(R(1.6,3.6));p.ye=0;p.bak=null;p.mod='dur'}else{p.bak=[p.x+R(-200,200),p.y-R(20,200)];yield*bekle(R(.5,1.4));p.bak=null}}kazan(3)}

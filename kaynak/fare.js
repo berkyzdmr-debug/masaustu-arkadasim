@@ -25,7 +25,7 @@ function*fareOyunS(){yas(kendi());if(!fareHedef(600)){p.yr=.25;yield*bekle(1);p.
  p.bak=null;p.goz='mutlu';yield*otur(1.1);p.goz=null;kazan(3)}
 /* fareyi petin yakınında hızlıca sallarsan oyuna çağırırsın */
 function fareIzle(X,Y){const T=performance.now(),d=X-(fareIzle.x??X);if(fareIzle.x===undefined||Math.abs(d)>3||Math.abs(Y-(fareIzle.y??Y))>3)fareT=T;fareIzle.x=X;fareIzle.y=Y;if(Math.abs(d)>7){const y=Math.sign(d);if(y!==fareIzle.s){fareIzle.s=y;sars.push(T)}}sars=sars.filter(q=>T-q<1100);
- if(sars.length>=6&&!bas&&!(oy&&oy.el)&&!(yt&&yt.el)&&Math.hypot(X-p.x,Y-(p.y-50*S()))<330*S()&&!ustunde({clientX:X,clientY:Y})&&!p.hava&&!p.gec&&!p.merakta&&!p.kalem&&!p.fareOy&&!mesgul()&&['dur','otur','uyu'].includes(p.mod)){sars=[];p.fareOy=1;p.istek=1;basla(function*(){p.fareOy=1;p.istek=1;yield*fareOyunS()})}
+ if(sars.length>=6&&!bas&&!(oy&&oy.el)&&!(yt&&yt.el)&&Math.hypot(X-p.x,Y-(p.y-50*S()))<330*S()&&!ustunde({clientX:X,clientY:Y})&&!p.hava&&!p.gec&&!p.merakta&&!p.kalem&&!p.fareOy&&(!mesgul()||p.mod==='uyu'&&!mama&&!firca&&!kus())&&['dur','otur','uyu'].includes(p.mod)){sars=[];p.fareOy=1;p.istek=1;basla(function*(){p.fareOy=1;p.istek=1;yield*fareOyunS()})}
  /* balona hızlı değersen iter */
  if(oy&&oy.tur==='panda'&&!oy.el&&fareIzle.t){const g=Math.max(8,T-fareIzle.t)/1000,vx=d/g,vy=(Y-(fareIzle.py??Y))/g;if(Math.hypot(vx,vy)>420&&Math.hypot(X-oy.x,Y-oy.y)<oy.f.r*S()*1.35){oy.vx=kis(vx*.45,-420,420);oy.vy=kis(vy*.45,-380,250)}}fareIzle.t=T;fareIzle.py=Y}
 /* fare yanında durunca: dokunur, uzanır, tırmanmaya çalışır, bazen asılır kalır */

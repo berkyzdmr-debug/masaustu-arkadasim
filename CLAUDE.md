@@ -9,7 +9,7 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 ## Değişiklik ve yayın
 1. `bash kaynak/derle.sh`
 2. Dene: `kaynak/dene*.js` sahte masaüstü denemeleridir (Linux'ta electron + xvfb, `PET_DENE=<dosya>`; iki ekran için `PET_EKRAN`).
-3. `python3 kaynak/yayin.py 1.0.16 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
+3. `python3 kaynak/yayin.py 1.0.17 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
 4. main dalına göndermek YAYINDIR: panodaki düğme herkese bu sürümü verir. Kullanıcı istemeden gönderme.
 
 ## Bilinmesi gerekenler

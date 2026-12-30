@@ -32,4 +32,4 @@ function*taraS(){yas(kendi());p.istek=1;if(!(p.yer&&p.yer.z)&&!(p.yer&&p.yer.i))
 function*kusS(){yas(kendi());if(!(p.yer&&p.yer.z))yield*yere();const u=fareHedef(600),k=u?(u.x>=p.x?-1:1):-p.yon;yield*don(k);p.mod='otur';p.kulH=.55;p.ye=9;yield*bekle(R(3,6));p.bak=u?[u.x,u.y]:null;p.yr=-.15;yield*bekle(1.1);p.bak=null;p.yr=0;p.ye=10;yield*bekle(R(2,4));p.kulH=0;p.ye=0}
 function*hayirS(){p.mod='otur';p.kulH=.5;for(let i=0;i<5;i++){p.yr=i%2?.25:-.25;yield*bekle(.15)}p.yr=0;const e=enAz();if(e){bal={ne:e,s:14};balT=performance.now()}yield*bekle(1.4);p.kulH=0}
 /* yerken, fırçalanırken, küskünken fareye ve dosyalara dalmaz */
-const mesgul=()=>!!mama&&mama.kal>0||!!firca||kus();
+const mesgul=()=>!!p.uykuda||!!p.yatGit||!!mama&&mama.kal>0||!!firca||kus();
