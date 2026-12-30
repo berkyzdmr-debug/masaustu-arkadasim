@@ -3,13 +3,13 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 
 ## Harita
 - `uygulama/`: çalışan program, güncelleme buradan iner. `main.js` pencereler, simge, ayarlar; `pano.html` pano; `guncelle.js` güncelleme; `basla.js` açılış ve geri alma. `pet.html` ve `masa.exe` ÜRETİLİR, elle değiştirme.
-- `kaynak/3b/motor.js` hareketler, `kaynak/3b/u3.js` 3D çizim, `kaynak/3b/resimler.js` petin çizdiği resimler, `kaynak/oyuncak.js` oyuncaklar, `kaynak/yap.py` masaüstüne uyarlama, `kaynak/masa.cpp` pencere ve simge okuyucu.
+- `kaynak/3b/motor.js` hareketler, `kaynak/3b/u3.js` 3D çizim, `kaynak/3b/resimler.js` petin çizdiği resimler, `kaynak/oyuncak.js` oyuncaklar, `kaynak/yatak.js` yataklar (pet başka ekrandayken ve taşınırken `yatak.html` küçük penceresi gösterir), `kaynak/yap.py` masaüstüne uyarlama, `kaynak/masa.cpp` pencere ve simge okuyucu.
 - `kur/`: ilk kurulum betikleri.
 
 ## Değişiklik ve yayın
 1. `bash kaynak/derle.sh`
 2. Dene: `kaynak/dene*.js` sahte masaüstü denemeleridir (Linux'ta electron + xvfb, `PET_DENE=<dosya>`; iki ekran için `PET_EKRAN`).
-3. `python3 kaynak/yayin.py 1.0.10 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
+3. `python3 kaynak/yayin.py 1.0.11 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
 4. main dalına göndermek YAYINDIR: panodaki düğme herkese bu sürümü verir. Kullanıcı istemeden gönderme.
 
 ## Bilinmesi gerekenler

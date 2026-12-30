@@ -58,7 +58,9 @@ function*otur(s){p.mod='otur';yield*bekle(s)}
 /* ---- tırmanma: basamak basamak ---- */
 const ERIM=()=>[330*S(),310*S()];
 function yolBul(h){const[ex,ey]=ERIM(),bas0=Math.max(0,yer.indexOf(p.yer)),gel=new Map([[bas0,-1]]),k=[bas0];while(k.length){const i=k.shift(),a=yer[i];if(yer[i]===h){const y=[];for(let j=i;j!==bas0;j=gel.get(j))y.unshift(yer[j]);return y}yer.forEach((b,j)=>{if(gel.has(j)||j===0)return;const dx=a.z?0:Math.max(0,Math.max(a.x,b.x)-Math.min(a.x+a.w,b.x+b.w))+30;if(a.y-b.y<=ey&&dx<=ex){gel.set(j,i);k.push(j)}})}return null}
-function*tirmanS(){yas(kendi());const l=yer.filter(y=>!y.z&&y!==p.yer&&yolBul(y)?.length);if(!l.length)return yield*yere();const h=sec(l);for(const y of yolBul(h)){const m=y.w<150?y.x+y.w/2:kis(p.x,y.x+44,y.x+y.w-44);if(p.yer.z){const sg=m<150?1:m>W-150?-1:p.x>m?1:-1;yield*git(m+sg*105*S(),125);yield*bekle(.12)}else if(p.yer.w>150)yield*git(kis(m,p.yer.x+30,p.yer.x+p.yer.w-30),80);yield*zipla(m,y.y,y)}
+/* h basamağına basamak basamak çıkar; yolda basamak kaybolursa bırakır */
+function*cikS(h){for(const y of yolBul(h)||[]){if(!yer.includes(y))return;const m=y.w<150?y.x+y.w/2:kis(p.x,y.x+44,y.x+y.w-44);if(p.yer.z){const sg=m<150?1:m>W-150?-1:p.x>m?1:-1;yield*git(m+sg*105*S(),125);yield*bekle(.12)}else if(p.yer.w>150)yield*git(kis(m,p.yer.x+30,p.yer.x+p.yer.w-30),80);yield*zipla(m,y.y,y)}}
+function*tirmanS(){yas(kendi());const l=yer.filter(y=>!y.z&&y!==p.yer&&yolBul(y)?.length);if(!l.length)return yield*yere();yield*cikS(sec(l));
  p.mod='dur';p.bak=[p.x+p.yon*200,p.y-120];yield*bekle(.9);p.bak=null;p.sev=.9;yield*otur(R(1.4,2.6));kazan(4)}
 function*gezS(){yas(kendi());yield*git(R(60,W-60),Math.random()<.3?105:48);p.bak=[p.x+R(-200,200),p.y-R(0,260)];yield*bekle(R(.5,1.6));p.bak=null}
 function*esneS(){p.mod='esne';p.agz=.9;yield*bekle(1.1);p.agz=0;yield*bekle(.3);p.mod='dur';yield*silkin()}

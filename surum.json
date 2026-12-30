@@ -1,8 +1,9 @@
 {
- "surum": "1.0.9",
+ "surum": "1.0.10",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Uygulamaların önündeyken de tutulabiliyor"
+  "Her petin kendi yatağı var, tutup taşınabiliyor",
+  "Açık pencerelerin üstünde geziyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -12,13 +13,14 @@
   "k_kedi.png": "9997a9ec64955ff821da155b02785c5df742508f903dbfa403a211bfa8de8eda",
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
-  "kopru.js": "6e9b074f208a844010a205e2f37fafdabe51633ac421ff98a1018330eb6054be",
-  "main.js": "856678b37b2b5d6f5c643758c0b1c0b6716d5d34be4e3887429104ef698b43b4",
-  "masa.exe": "4dfd7d157ba1f171592b47b79267645ac9fd6b582d310eb4ccf7c0d27bdfacf9",
-  "package.json": "13811f0170dfc95c3a02c890d45fff219c1d6c017274957e430576614a9cc7a8",
-  "pano.html": "559156e29b45369020919c1793a77df6a9d3105aadd6f946557dd080fa803e0b",
-  "pet.html": "02a2a0cfa5a185ff8d226b464a3ddd69693d6adaa9294042082ee352aa78e61a",
+  "kopru.js": "6be2ddfbee94255de7aff9dde5e21c25512daa16618c6292437c3af81844bd19",
+  "main.js": "ec47a24db214c54dbaaa65ee63434536f8bb1c848d6e5a990b7318eab87deecd",
+  "masa.exe": "489d231f6090653a29a7cc3db8b536246f2fc6cd2faf65fe7a892c2583f613e3",
+  "package.json": "d3cfae2b2b60b98cb93a84133729bb96d9f1ea0a9972cc283b9446ba6a51f411",
+  "pano.html": "4944a76c17096bddc054304d3c3490e3617da7cf773d38d518293fc218074a8b",
+  "pet.html": "cfcd1475b7f0b445b089c0dbab70b09959842d127e9e8d0b1c2b8912639922f8",
   "simge.ico": "87861782ebe326711933632cc88d74fbd17ee2ce8b18c1ccdb5e51f75ba82b12",
-  "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8"
+  "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8",
+  "yatak.html": "1a5ec1d8f82b57a38de4ff9766215b22cefb766195382cebca985feee386391d"
  }
 }
