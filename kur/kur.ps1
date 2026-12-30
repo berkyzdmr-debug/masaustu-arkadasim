@@ -8,6 +8,16 @@ $burasi=Split-Path -Parent $MyInvocation.MyCommand.Path
 $hedef=Join-Path $env:LOCALAPPDATA 'Programs\MasaustuArkadasim'
 $gecici=Join-Path ([IO.Path]::GetTempPath()) 'MasaustuArkadasim-indirme'
 $exe=Join-Path $hedef 'Masaustu Arkadasim.exe'
+# Eski kurulum dosyalarını Geri Dönüşüm Kutusu'na atar. Yalnız bizim adımızı taşıyanlar; çalışan klasöre ve en yeni zip'e dokunmaz.
+function Eskiler([string[]]$yerler){
+ $ben=[IO.Path]::GetFullPath($burasi)+[IO.Path]::DirectorySeparatorChar; $l=@()
+ foreach($y in ($yerler | Where-Object {$_ -and (Test-Path -LiteralPath $_)} | Select-Object -Unique)){
+  $l+=Get-ChildItem -LiteralPath $y -File | Where-Object {$_.Name -match '^MasaustuArkadasim( ?\(\d+\))?\.zip$' -or $_.Name -match '^MasaustuArkadasim-Kurulum( ?\(\d+\))?\.exe$'}
+  $l+=Get-ChildItem -LiteralPath $y -Directory | Where-Object {$_.Name -match '^MasaustuArkadasim( ?\(\d+\))?$' -and -not $ben.StartsWith($_.FullName+[IO.Path]::DirectorySeparatorChar) -and ((Test-Path -LiteralPath (Join-Path $_.FullName 'dosyalar/kur.ps1')) -or (Test-Path -LiteralPath (Join-Path $_.FullName 'MasaustuArkadasim/dosyalar/kur.ps1')))}
+ }
+ $yeni=$l | Where-Object {$_.Name -like '*.zip'} | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+ $l | Where-Object {-not $yeni -or $_.FullName -ne $yeni.FullName}
+}
 try{
  Write-Host ''; Write-Host '  Masaüstü Arkadaşım kuruluyor' -ForegroundColor Yellow; Write-Host ''
  New-Item -ItemType Directory -Force $gecici | Out-Null
@@ -39,6 +49,7 @@ try{
   [IO.Compression.ZipFileExtensions]::ExtractToFile($e,$yol,$true)
  }}finally{$a.Dispose()}
  }
+ Remove-Item (Join-Path $hedef 'Kaldir.exe') -Force -ErrorAction SilentlyContinue
  $uyg=Join-Path $hedef 'resources/app'
  if(Test-Path $uyg){Remove-Item $uyg -Recurse -Force}
  Copy-Item (Join-Path $burasi 'app') $uyg -Recurse
@@ -50,11 +61,24 @@ try{
  if($env:OS -eq 'Windows_NT'){
   $k=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Programs')) 'Masaustu Arkadasim.lnk'))
   $k.TargetPath=$exe; $k.WorkingDirectory=$hedef; $k.IconLocation=$ikon; $k.Save()
+  Get-ChildItem ([Environment]::GetFolderPath('Programs')) -Filter 'Masa*Arkada*.lnk' | Where-Object {$_.Name -ne 'Masaustu Arkadasim.lnk'} | Remove-Item -Force -ErrorAction SilentlyContinue
   $u='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\MasaustuArkadasim'; New-Item -Force $u | Out-Null
   Set-ItemProperty $u DisplayName 'Masaüstü Arkadaşım'; Set-ItemProperty $u DisplayIcon $ikon; Set-ItemProperty $u DisplayVersion '1.0.2'
   Set-ItemProperty $u UninstallString ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $hedef 'kaldir.ps1')+'"')
  }
  Remove-Item $gecici -Recurse -Force -ErrorAction SilentlyContinue
+ try{
+  if($env:OS -eq 'Windows_NT'){
+   Add-Type -AssemblyName Microsoft.VisualBasic
+   $inen=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' -ErrorAction SilentlyContinue).'{374DE290-123F-4565-9164-39C4925E467B}'
+   if($inen){$inen=[Environment]::ExpandEnvironmentVariables($inen)}else{$inen=Join-Path $env:USERPROFILE 'Downloads'}
+   $n=0
+   foreach($e in @(Eskiler @($inen,[Environment]::GetFolderPath('Desktop')))){
+    try{if($e.PSIsContainer){[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($e.FullName,'OnlyErrorDialogs','SendToRecycleBin')}else{[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($e.FullName,'OnlyErrorDialogs','SendToRecycleBin')};$n++}catch{}
+   }
+   if($n){Write-Host "  $n eski kurulum dosyası Geri Dönüşüm Kutusu'na atıldı."}
+  }elseif($env:DENE_YER){Eskiler @($env:DENE_YER) | ForEach-Object {Write-Host ('  silinecek: '+$_.Name)}}
+ }catch{}
  Write-Host ''; Write-Host '  Kuruldu! Arkadaşın birazdan ekrana düşecek.' -ForegroundColor Green
  Write-Host '  Kontroller saatin yanındaki okun içinde.'
  if($env:OS -eq 'Windows_NT'){Start-Process explorer.exe ('"'+$exe+'"')}
