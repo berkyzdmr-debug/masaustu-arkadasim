@@ -63,7 +63,7 @@ try{
   $k.TargetPath=$exe; $k.WorkingDirectory=$hedef; $k.IconLocation=$ikon; $k.Save()
   Get-ChildItem ([Environment]::GetFolderPath('Programs')) -Filter 'Masa*Arkada*.lnk' | Where-Object {$_.Name -ne 'Masaustu Arkadasim.lnk'} | Remove-Item -Force -ErrorAction SilentlyContinue
   $u='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\MasaustuArkadasim'; New-Item -Force $u | Out-Null
-  Set-ItemProperty $u DisplayName 'Masaüstü Arkadaşım'; Set-ItemProperty $u DisplayIcon $ikon; Set-ItemProperty $u DisplayVersion '1.0.10'
+  Set-ItemProperty $u DisplayName 'Masaüstü Arkadaşım'; Set-ItemProperty $u DisplayIcon $ikon; Set-ItemProperty $u DisplayVersion '1.0.11'
   Set-ItemProperty $u UninstallString ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $hedef 'kaldir.ps1')+'"')
  }
  Remove-Item $gecici -Recurse -Force -ErrorAction SilentlyContinue

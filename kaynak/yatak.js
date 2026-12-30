@@ -4,12 +4,14 @@ const yatX=()=>kis(YAT.x*W,80*S(),W-80*S());
 function yatCiz(){if(!UC)return;const an=TR+S().toFixed(3);if(YATVAR&&(!yt||yt.an!==an)){const px=Math.round(190*S()),r=U3.yatak(TR,Math.round(px*1.5)),el=yt&&yt.el;yt={an,px,el,gor:null,tx:''};for(const[c,k]of[[YA,r.arka],[YO,r.on]]){c.width=c.height=k.width;c.style.width=c.style.height=px+'px';c.getContext('2d').drawImage(k,0,0)}yatResim(r,px)}
  if(!yt)return;const g=YATVAR&&YAT.burada&&!yt.tasi;if(g!==yt.gor){yt.gor=g;YA.style.opacity=YO.style.opacity=g?1:0}const tx=`translate(${(yatX()-yt.px/2).toFixed(1)}px,${(ZEMIN-yt.px*125/190).toFixed(1)}px)`;if(tx!==yt.tx){yt.tx=tx;YA.style.transform=YO.style.transform=tx}}
 /* boş yatak başka ekrandayken ve taşınırken ayrı küçük pencerede durur: resmini oraya yolla */
-function yatResim(r,px){const n=r.arka.width,c=document.createElement('canvas'),alt=Math.floor(n*125/190);c.width=n;c.height=alt;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(r.arka,0,0);q.drawImage(r.on,0,0);const v=q.getImageData(0,0,n,alt).data;let a=n,b=0,t=alt;for(let j=0;j<alt;j++)for(let i=0;i<n;i++)if(v[(j*n+i)*4+3]>12){if(i<a)a=i;if(i>b)b=i;if(j<t)t=j}const o=document.createElement('canvas');o.width=b-a+1;o.height=alt-t;o.getContext('2d').drawImage(c,-a,-t);const k=px/n;window.kopru?.yolla('yatakResim',{url:o.toDataURL(),w:Math.round(o.width*k),h:Math.round(o.height*k),sol:Math.round(a*k-px/2)})}
+function yatResim(r,px){const n=r.arka.width,c=document.createElement('canvas'),alt=Math.floor(n*125/190);c.width=n;c.height=alt;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(r.arka,0,0);q.drawImage(r.on,0,0);const v=q.getImageData(0,0,n,alt).data;let a=n,b=0,t=alt;for(let j=0;j<alt;j++)for(let i=0;i<n;i++)if(v[(j*n+i)*4+3]>12){if(i<a)a=i;if(i>b)b=i;if(j<t)t=j}const o=document.createElement('canvas');o.width=b-a+1;o.height=alt-t;o.getContext('2d').drawImage(c,-a,-t);const k=px/n;yt.kut=[a*k-px/2,b*k-px/2,o.height*k];window.kopru?.yolla('yatakResim',{url:o.toDataURL(),w:Math.round(o.width*k),h:Math.round(o.height*k),sol:Math.round(a*k-px/2)})}
 const yatOnde=()=>{const a=window.yfAlt??1;return a===1||a===0&&!!window.ONDE};
-function yatTut(X){yt.el=1;yt.dx=yatX()-X;if(!(p.yer&&p.yer.yv)&&window.kopru){yt.tasi=1;window.kopru.yolla('yatTut',{dx:yt.dx})}}
-function yatBirak(){yt.el=0;if(yt.tasi){window.kopru?.yolla('yatBirak');setTimeout(()=>{if(yt)yt.tasi=0},700)}else yatKaydet()}
-const yatUst=e=>!!yt&&!!yt.gor&&yatOnde()&&Math.abs(e.clientX-yatX())<62*S()&&e.clientY>ZEMIN-24*S();
-function yatTasi(X){const e=yatX();if(yt.tasi)return;YAT.x=(X+yt.dx)/W;const n=yatX();if(p.yer&&p.yer.yv){p.x+=n-e;p.yer.x+=n-e}}
+function yatTut(X){yt.el=1;yt.dx=yatX()-X;if(!(p.yer&&p.yer.yv)&&window.kopru){yt.no=(yt.no||0)+1;yt.tasi=1;window.kopru.yolla('yatTut',{dx:yt.dx})}}
+function yatBirak(){yt.el=0;if(yt.tasi){window.kopru?.yolla('yatBirak');const n=yt.no;setTimeout(()=>{if(yt&&yt.no===n&&!yt.el)yt.tasi=0},700)}else yatKaydet()}
+const yatUst=e=>!!yt&&!!yt.gor&&yatOnde()&&!!yt.kut&&e.clientX>yatX()+yt.kut[0]-4&&e.clientX<yatX()+yt.kut[1]+4&&e.clientY>ZEMIN-Math.max(26*S(),yt.kut[2])-3;
+/* pet içinde yatarken yatağın alt kenarından tutulur */
+const yatTutulur=e=>yatUst(e)&&!oyUst(e)&&(!ustunde(e)||!!(p.yer&&p.yer.yv)&&e.clientY>ZEMIN-17*S());
+function yatTasi(X){const e=yatX();if(yt.tasi)return;if(window.kopru&&p.yer&&p.yer.yv&&(X>W+8&&KOMSU.sag||X<-8&&KOMSU.sol)){p.yer=yer[0];p.y=ZEMIN;yt.no=(yt.no||0)+1;yt.tasi=1;window.kopru.yolla('yatTut',{dx:yt.dx});basla(uyuS);return}YAT.x=(X+yt.dx)/W;const n=yatX();if(p.yer&&p.yer.yv){p.x+=n-e;p.yer.x+=n-e}}
 function yatKaydet(){YAT.x=yatX()/W;YAT.burada=true;window.kopru?.yolla('yatak',{x:YAT.x})}
 function*yatagaGir(){if(p.yer&&p.yer.yv)return true;yield*yere();
  /* yatak yolda taşınırsa yeni yerine yönelir */

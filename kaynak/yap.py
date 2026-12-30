@@ -102,7 +102,7 @@ kes("function keci(){if(!UC)","\nfunction kare()","""function keci(){if(!I)retur
 kes("function kare(){","\n","var fxVar=1;function kare(){const fx=!UC||duman.length||toz.length||alev.length||yazi.length||kalp.length||p.yu||p.sers||(p.mod==='uyu'&&p.goz==='kapa');if(fx||fxVar)x.clearRect(0,0,W,H);fxVar=fx;resimler();yatCiz();keci();oyCiz();if(fx)efekt();for(const k of kalp)if(k.g>0){x.globalAlpha=Math.max(0,k.o);x.fillStyle='#ff7f92';kalpSekil(k.x,k.y,k.b)}x.globalAlpha=1}")
 # örtülüyse çizme, sakinken az çiz, zorlanıyorsa ayrıntıyı düşür
 kes("function dongu(z){","\n","""let KALITE=2,ORTU=0,olc=[],gosterFps=0,fpsN=0,fpsT=0;
-function dongu(z){if(window.DUR){son=z;setTimeout(()=>requestAnimationFrame(dongu),400);return}if(ORTU){const dt=Math.min(.25,(z-son)/1000||0);son=z;adim(dt);setTimeout(()=>requestAnimationFrame(dongu),200);return}
+function dongu(z){if(window.DUR){son=z;setTimeout(()=>requestAnimationFrame(dongu),400);return}if(ORTU){const dt=Math.min(.25,(z-son)/1000||0);son=z;adim(dt);yatCiz();setTimeout(()=>requestAnimationFrame(dongu),yt&&yt.el?16:200);return}
  requestAnimationFrame(dongu);const sakin=!p.hava&&!p.kol&&!p.kalem&&Math.abs(p.vx)<4&&!alev.length&&!(oy&&(oy.el||oy.vx||oy.vy)),hed=Math.min(KARE,p.mod==='uyu'?20:sakin?30:60);if(z-son<1000/hed-3)return;const ara1=z-son;son=z;fpsN++;if(z-fpsT>2000){gosterFps=Math.round(fpsN*1000/(z-fpsT));fpsN=0;fpsT=z;window.fpsHed=hed}
  if(hed===60&&ara1<400){olc.push(ara1);if(olc.length>=50){const o=olc.sort((a,b)=>a-b)[35];olc=[];if(o>25&&KALITE>0){KALITE--;U3.kalite(KALITE);window.kopru?.yolla('tani',taniMetni())}}}
  adim(Math.min(.05,ara1/1000||0));kare()}requestAnimationFrame(dongu);
@@ -135,7 +135,7 @@ r("y.y>105*S()&&yolBul","y.y>80*S()&&yolBul");r("q.y>80*s&&yer.includes","q.y>80
 r("n.style.cssText='position:absolute;left:50%","k.style.boxShadow='inset 0 0 0 4px #ff6f7d';n.textContent+=` · alan ${W}×${H}`;n.style.cssText='position:absolute;left:50%")
 t=t.replace('c.setPointerCapture(e.pointerId)','e.pointerId>=0&&c.setPointerCapture(e.pointerId)')
 r("const u=!!bas||!!(oy&&oy.el)||ustunde(e)||oyUst(e);","if(yt&&yt.el)yatTasi(e.clientX);const u=!!bas||!!(oy&&oy.el)||ustunde(e)||oyUst(e)||!!(yt&&yt.el)||yatUst(e);")
-r("c.onpointerdown=e=>{if(oyUst(e))","c.onpointerdown=e=>{if(!ustunde(e)&&!oyUst(e)&&yatUst(e)){yatTut(e.clientX);return}if(oyUst(e))")
+r("c.onpointerdown=e=>{if(oyUst(e))","c.onpointerdown=e=>{if(yatTutulur(e)){yatTut(e.clientX);return}if(oyUst(e))")
 r("c.onpointerup=c.onpointercancel=()=>{","c.onpointerup=c.onpointercancel=()=>{if(yt&&yt.el){yatBirak();return}")
 r("p.vx=a;p.vy=b;p.sen=dusS()","p.vx=a;p.vy=b;p.birakti=1;p.sen=dusS()")
 r("function karar(){","function karar(){if(p.yer&&p.yer.yv){sifirla();return yataktanCik()}if(p.birakti){p.birakti=0;if(YATVAR&&UC&&YAT.burada&&p.yer&&p.yer.z&&Math.abs(p.x-yatX())<62*S()){sifirla();p.son1='uyu';return uyuS()}}")

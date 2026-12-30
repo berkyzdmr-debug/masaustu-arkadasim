@@ -1,9 +1,9 @@
 {
- "surum": "1.0.10",
+ "surum": "1.0.11",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Her petin kendi yatağı var, tutup taşınabiliyor",
-  "Açık pencerelerin üstünde geziyor"
+  "Yatak her ekranda tutulup taşınabiliyor",
+  "Yatak görev çubuğuna taşmıyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -14,13 +14,13 @@
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
   "kopru.js": "6be2ddfbee94255de7aff9dde5e21c25512daa16618c6292437c3af81844bd19",
-  "main.js": "ec47a24db214c54dbaaa65ee63434536f8bb1c848d6e5a990b7318eab87deecd",
-  "masa.exe": "489d231f6090653a29a7cc3db8b536246f2fc6cd2faf65fe7a892c2583f613e3",
-  "package.json": "d3cfae2b2b60b98cb93a84133729bb96d9f1ea0a9972cc283b9446ba6a51f411",
+  "main.js": "63b9a6894968f123bc894b5141702121df4ca02b6f27e6dcf56fa51c51588e99",
+  "masa.exe": "013e916463f14c96bb95f5408c10603c68c9602ef6b6c584ca399fda68613f3f",
+  "package.json": "d7d3f89c117ab48ed0c5209fd38420ca824f1717f87ca12251f55ede67f345e4",
   "pano.html": "4944a76c17096bddc054304d3c3490e3617da7cf773d38d518293fc218074a8b",
-  "pet.html": "cfcd1475b7f0b445b089c0dbab70b09959842d127e9e8d0b1c2b8912639922f8",
+  "pet.html": "f0ca8ec983259035df7036c0444c35b8768c6c3b3d63f66562c6b1239baddc08",
   "simge.ico": "87861782ebe326711933632cc88d74fbd17ee2ce8b18c1ccdb5e51f75ba82b12",
   "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8",
-  "yatak.html": "1a5ec1d8f82b57a38de4ff9766215b22cefb766195382cebca985feee386391d"
+  "yatak.html": "6383330eaa546fc7ccbb11b10e97a69459b1662ea99ae7b9a1046cd811caa4fe"
  }
 }

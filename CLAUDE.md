@@ -9,12 +9,13 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 ## Değişiklik ve yayın
 1. `bash kaynak/derle.sh`
 2. Dene: `kaynak/dene*.js` sahte masaüstü denemeleridir (Linux'ta electron + xvfb, `PET_DENE=<dosya>`; iki ekran için `PET_EKRAN`).
-3. `python3 kaynak/yayin.py 1.0.11 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
+3. `python3 kaynak/yayin.py 1.0.12 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
 4. main dalına göndermek YAYINDIR: panodaki düğme herkese bu sürümü verir. Kullanıcı istemeden gönderme.
 
 ## Bilinmesi gerekenler
 - Depo herkese açık olmalı, yoksa uygulama güncellemeyi çekemez. Kişisel bilgi, anahtar koyma.
 - Bulutta gerçek Windows yok. Denenmeyene "çalışıyor" deme.
+- Odak almayan saydam pencerelerde tarayıcının kendi fare olaylarına güvenme (yatak penceresi dahil). Windows 39 pikselden kısa pencereye izin vermiyor.
 - Fare bilgisi `masa.exe f` sürecinden gelir (yalnız imleç yeri ve sol düğme); pencere arkadayken tarayıcı fare olayları tutmaya yetmiyordu.
 - Pet uygulamaların arkasında durur; önde dururken bilgisayar kasıyordu (kullanıcı bildirdi).
 - 30.12.2026: .NET ile yazılmış okuyucu kullanıcının bilgisayarında açılırken çöküyordu (0xE0434352), neden bulunamadı. 1.0.5 ile C++ oldu, pencere ve simge ayrı süreçte. Simgeleri gördüğü kullanıcıda doğrulandı. Panonun altındaki "Tanı" satırı hatayı yazar.
