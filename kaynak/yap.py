@@ -108,5 +108,10 @@ r("KARE=a.hafif?30:60;","KARE=a.hafif?30:60;if(UC&&a.hafif&&KALITE>1){KALITE=1;U
 # pencereler petin önündeyse örtü denetimi
 r("window.simUst=ustu;","window.simUst=ustu;ORTU=window.ONDE||m.on?0:(()=>{const s=S()*1.3,n=[[0,-10],[-45,-60],[45,-60],[0,-60],[-45,-12],[45,-12],[0,-120],[-80,-30],[80,-30]];const o=n.every(q=>{const X=p.x+q[0]*s,Y=p.y+q[1]*s;return X<0||X>=W||Y<0||Y>=H||kapali(X,Y,tum)});if(o)return 1;return 0})();")
 r("K.dinle('komsu',","K.dinle('onde',v=>{window.ONDE=v;if(v)ORTU=0});K.dinle('komsu',")
+# fırlatınca hızını koruyup öbür ekrana uçar; komşu ekran yoksa kenardan seker
+kes("function*dusS(){","y??=yer[0];","""function*dusS(){p.hava=true;p.yer=null;p.mod='dur';let y=null;for(let k=0;k<6;k+=DT){yield;const y0=p.y;p.vy+=YCK()*DT;p.x+=p.vx*DT;p.y+=p.vy*DT;const yn=p.x>W-40?1:p.x<40?-1:0;
+  if(yn&&p.vx*yn>0){if(yn>0?KOMSU.sag:KOMSU.sol){if(yn>0?p.x>W+34*S():p.x<-34*S()){window.geldi=null;p.gec=1;window.kopru?.yolla('gec',{yon:yn,uc:1});for(let q=0;q<1.5&&!window.geldi;q+=DT)yield;const v=window.geldi||{iptal:1};if(v.iptal){p.x=yn>0?W-42:42;p.vx*=-.5}else{for(let q=0;q<1&&innerWidth!==v.W;q+=DT)yield;yer=[yer[0]];boyut();resim=[];B.kuy=[];p.x=yn>0?-34*S():W+34*S();p.y=kis(p.y+(v.dy||0),60,ZEMIN-2)}p.gec=0;continue}}else{p.x=yn>0?W-40:40;p.vx*=-.5;B.vsq=2}}
+  if(p.vy>0&&p.x>0&&p.x<W){y=yer.filter(q=>q.y>=y0-3&&q.y<=p.y&&p.x>q.x-6&&p.x<q.x+q.w+6).sort((a,b)=>a.y-b.y)[0]||(p.y>=ZEMIN?yer[0]:null);if(y)break}else if(p.y>=ZEMIN){p.y=ZEMIN-1;p.vy=0}}
+ p.x=kis(p.x,40,W-40);""")
 open('../uygulama/pet.html','w').write(t)
 s=re.findall(r'<script>(.*?)</script>',t,re.S)[-1];open('3b/kontrol.js','w').write(s)

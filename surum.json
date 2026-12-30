@@ -1,11 +1,8 @@
 {
- "surum": "1.0.2",
+ "surum": "1.0.3",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Güncellemeleri denetle düğmesi",
-  "Uygulamaların arkasında kalıyor, daha az yoruyor",
-  "Ekranlar arasında geçiyor",
-  "Her petin oyuncağı var"
+  "Fırlatınca havada uçarak öbür ekrana geçiyor"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -16,11 +13,11 @@
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
   "kopru.js": "4be4cac157bfbc2d6e8c707ae5d6748dd253ba3e31cdb8ca45e30e26c9a17b6e",
-  "main.js": "e2bf71b5d6e2edeeecad3a223fb4f844e2ba96906045220ed7d2786804163495",
+  "main.js": "b1e7da724d4794e891f801f9c8ef3626ff8d409fbfafec9303fae030de96b697",
   "masa.exe": "6d91bda6f9dd7e39c8ef8da444c7dd96989f3b7227829b2d10bce67c9e63004c",
-  "package.json": "1e7cbbe0b370de478473337fe59036e94a204efb800a0cf4a0f4318bb1977c85",
+  "package.json": "d02b542c9015c6656b5a113803145da7196a29d9ab955a39b6c9b8b04fd83038",
   "pano.html": "ffcb981234fc1fbfc1a7432f067f16c80071ffc2484e7f672cb476c66c72f115",
-  "pet.html": "afdbb2a21153f8f2fd94f5508724436f28b600099758e403a9730f7c044709a6",
+  "pet.html": "4219cde0f345e342b7fdcfc2eab12d9d3b34f374b732e473675f2121b951727b",
   "simge.ico": "87861782ebe326711933632cc88d74fbd17ee2ce8b18c1ccdb5e51f75ba82b12",
   "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8"
  }
