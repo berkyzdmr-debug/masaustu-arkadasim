@@ -21,5 +21,5 @@ function*yatagaGir(){if(p.yer&&p.yer.yv)return true;yield*yere();
   const y=ZEMIN-YH[TR]*s;yield*zipla(yatX()+.1,y,{x:x-60*s,w:120*s,y,z:1,yv:1},{bek:.35,tep:24*s});if(Math.abs(p.x-yatX())<40*s&&YAT.burada&&!(yt&&yt.tasi))return true;p.yer=yer[0];p.y=ZEMIN}
  return false}
 function*yataktanCik(){if(!p.yer||!p.yer.yv)return;const s=S(),x=yatX(),k=x<W/2?1:-1;p.mod='dur';yield*zipla(kis(x+k*R(100,130)*s,60,W-60),ZEMIN,yer[0],{bek:.3,tep:24*s})}
-function*uyuS(){yas(kendi());p.mod='esne';p.agz=.9;yield*bekle(1);p.agz=0;p.mod='dur';yield*bekle(.2);const ev=YATVAR&&UC?yield*yatagaGir():false;yas('bebek');yield*bekle(.4);
- if(p.yer?.z){yield*don(-p.yon);yield*bekle(.15);yield*don(-p.yon)}p.mod='otur';yield*bekle(.5);p.mod='uyu';p.goz='kapa';p.kulH=.3;yield*bekle(ev?R(24,45):R(6,9));p.kulH=0;p.goz=null;yield*bekle(.4);yield*esneS();yas(kendi());if(ev)yield*yataktanCik()}
+function*uyuS(sn){yas(kendi());p.mod='esne';p.agz=.9;yield*bekle(1);p.agz=0;p.mod='dur';yield*bekle(.2);const ev=YATVAR&&UC?yield*yatagaGir():false;yas('bebek');yield*bekle(.4);
+ if(p.yer?.z){yield*don(-p.yon);yield*bekle(.15);yield*don(-p.yon)}p.mod='otur';yield*bekle(.5);p.mod='uyu';p.goz='kapa';p.kulH=.3;yield*bekle(sn||(ev?R(24,45):R(6,9)));p.kulH=0;p.goz=null;yield*bekle(.4);yield*esneS();yas(kendi());if(ev)yield*yataktanCik()}

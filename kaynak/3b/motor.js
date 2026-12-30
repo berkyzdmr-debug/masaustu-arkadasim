@@ -8,7 +8,7 @@ const KUY={keci:{n:0},panda:{n:0},kedi:{n:13,l:4.9,a:2.75,d:.155,w:.1},tilki:{n:
 const KALCA=[[-17,6],[13,6],[-15,8],[17,8]];
 function dondur(a,b,k){const c=Math.cos(k),s=Math.sin(k);return[a*c-b*s,a*s+b*c]}
 /* pozun hedefi: p.mod ve hız belirler */
-function pozla(){const s=OL(),H0=BOY(),v=Math.abs(p.vx),hz=p.hava?0:v/s,m=p.mod;let eg=0,h=H0,pit=0,bx=0,by=0,br=0,ac=0,ck=95,sn=14,F=[[-20,0],[12,0],[-14,0],[18,0]],gov=null;
+function pozla(){const s=OL(),H0=BOY(),v=Math.abs(p.vx),hz=p.hava?0:v/s,m=p.asili?'tut':p.mod;let eg=0,h=H0,pit=0,bx=0,by=0,br=0,ac=0,ck=95,sn=14,F=[[-20,0],[12,0],[-14,0],[18,0]],gov=null;
  const ax=((p.vx-(p.ovx||0))/DT)*(p.yon)/s;p.ovx=p.vx;p.sax=ara(p.sax||0,kis(ax,-1500,1500),Math.min(1,DT*10));
  if(p.hava&&m!=='ucus'&&m!=='tut'){const u=kis(p.vy/(540*S()),-1,1);if(!p.serb)pit=kis(Math.atan2(p.vy,Math.max(v,150*S()))*.72,-1.05,.85);
   gov=u<0?[[-26-4*-u,17-4*u],[13,10],[-22-4*-u,19],[18,11]]:[[-13,13],[19+7*u,20+3*u],[-8,14],[24+7*u,20+3*u]];if(p.kafaIn)gov=[[-28,14],[6,16],[-24,17],[10,17]];ck=80;sn=12;by+=u*5;h=H0;eg=u<0?-3.4:2.2}
@@ -150,7 +150,7 @@ function*dusS(){p.hava=true;p.yer=null;p.mod='dur';let y=null;yield*havada(()=>{
 function basla(g){const h=p.hava||p.gom||p.y<ZEMIN&&!p.yer;if(p.mod==='koltuk'){puf(p.x,p.y-80*S(),22,1.9);p.yas=''}if(p.gom){p.y=ZEMIN;p.vy=-300}sifirla();p.sen=(function*(){if(h)yield*dusS();yield*g()})()}
 const SEN={ciz:()=>cizS(),salla:sallaS,cay:cayS,uyu:uyuS,tirman:tirmanS,pipo:pipoS,ozel:()=>HUY[TR][1](),gez:gezS};
 const HUY={keci:['Tosla',toslaS],kedi:['Yumak oyna',yumakS],tilki:['Toprağa dal',dalS],panda:['Yuvarlan',yuvarS],ejder:['Uç, alev at',ucS]};
-function karar(){sifirla();yas(kendi());if(p.yer&&!p.yer.z){const k=Math.random();return k<.4?tirmanS():k<.8?(function*(){yield*yere()})():k<.9?uyuS():(function*(){yield*otur(2)})()}if(p.son1!=='gez'&&Math.random()<.75){p.son1='gez';return Math.random()<.4?yaninaS():gezS()}
+function karar(){sifirla();yas(kendi());if(p.yer&&!p.yer.z){const k=Math.random();return k<.4?tirmanS():k<.8?(function*(){yield*yere()})():k<.9&&gece()?uyuS():(function*(){yield*otur(2)})()}if(p.son1!=='gez'&&Math.random()<.75){p.son1='gez';return Math.random()<.4?yaninaS():gezS()}
  const l=['ciz','tirman','tirman','ozel','ozel','pipo','cay','salla','uyu'].filter(k=>acik(k)&&k!==p.son1),k=sec(l)||'gez';p.son1=k;return SEN[k]()}
 function adim(dt){const n=Math.max(1,Math.ceil(dt/.0105));for(let i=0;i<n;i++)adim1(dt/n)}
 function adim1(dt){for(const i of[...ikon,pencere]){i.s*=Math.exp(-dt*7);i.vx+=(-150*i.ox-9*i.vx)*dt;i.ox+=i.vx*dt;i.vr+=(-170*i.ro-7*i.vr)*dt;i.ro+=i.vr*dt}if(DON>0){DON-=dt;return}
