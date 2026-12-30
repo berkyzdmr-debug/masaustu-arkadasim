@@ -1,8 +1,10 @@
 {
- "surum": "1.0.3",
+ "surum": "1.0.4",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Fırlatınca havada uçarak öbür ekrana geçiyor"
+  "Simgeleri üç ayrı yöntemle arıyor",
+  "Yüksekteki simgelere de sıçrıyor",
+  "Gördüğü yerleri ekranda gösterme düğmesi"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -12,12 +14,12 @@
   "k_kedi.png": "9997a9ec64955ff821da155b02785c5df742508f903dbfa403a211bfa8de8eda",
   "k_panda.png": "e18f4005df9f6e8edb7c6e8e6dff05db0dd5d282b54a1a28295222e15cec5a9f",
   "k_tilki.png": "c136dfff544ed5d0db31340e03693732864e4eebcdcd849e293e2d0ed366eb1f",
-  "kopru.js": "4be4cac157bfbc2d6e8c707ae5d6748dd253ba3e31cdb8ca45e30e26c9a17b6e",
-  "main.js": "b1e7da724d4794e891f801f9c8ef3626ff8d409fbfafec9303fae030de96b697",
-  "masa.exe": "6d91bda6f9dd7e39c8ef8da444c7dd96989f3b7227829b2d10bce67c9e63004c",
-  "package.json": "d02b542c9015c6656b5a113803145da7196a29d9ab955a39b6c9b8b04fd83038",
-  "pano.html": "ffcb981234fc1fbfc1a7432f067f16c80071ffc2484e7f672cb476c66c72f115",
-  "pet.html": "4219cde0f345e342b7fdcfc2eab12d9d3b34f374b732e473675f2121b951727b",
+  "kopru.js": "1a4ba8149f3a4fc89a43df08819db139fc025529e34a134354a006511c2eedf7",
+  "main.js": "e68f895b2d7d49836e59261934e5043405672ab1d61d902e8db2d8e08611438e",
+  "masa.exe": "52cfa64b38e6fdb9787b8cda6b33b8ef48d2ceebf2af722fb438560268d20080",
+  "package.json": "1bd75d24d9becfb555c62281bc26e3e872754a93e3c8af8841a786706ef6cec7",
+  "pano.html": "c7ab98ee333ec969c5f249de8bc315a5a823cd0e0e5f9faa842894568523b400",
+  "pet.html": "4f27a2bfe5f16dbee39600631ef48c0ad35f8882d49d12521123fe1cc94ef4f0",
   "simge.ico": "87861782ebe326711933632cc88d74fbd17ee2ce8b18c1ccdb5e51f75ba82b12",
   "simge.png": "817b270e80496f55a3f12938121fb93280133019cb6161b4fe39e3d7e404a8e8"
  }

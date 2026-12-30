@@ -15,7 +15,7 @@ input[type=range]{accent-color:#ffb765;width:150px}select{font:inherit;color:#f4
 </style></head><body><main>
 <section class="ust"><img id="yuz" alt=""><div><div class="ad" id="ad"></div><div class="yas" id="yas"></div><div class="cub" role="progressbar" aria-label="Büyüme"><i id="cub"></i></div><div class="not" id="not"></div></div></section>
 <section><h2>Arkadaşını seç</h2><div class="pet" id="pet"></div></section>
-<section><h2>Bir şey yaptır</h2><button class="oyb" id="oyb"></button><div class="har" id="har"></div><div class="not" id="mas"></div></section>
+<section><h2>Bir şey yaptır</h2><button class="oyb" id="oyb"></button><div class="har" id="har"></div><div class="not" id="mas"></div><button class="oyb" id="gos" style="margin:8px 0 0;font-weight:400;padding:9px">Gördüğü yerleri ekranda göster</button></section>
 <section><h2>Ayarlar</h2><div class="say">
 <label>Boyu<input type="range" id="boy" min="0.6" max="1.7" step="0.05"></label>
 <label>Huyu<select id="hareket"><option value="sakin">Sakin</option><option value="normal">Normal</option><option value="yaramaz">Yaramaz</option></select></label>
@@ -36,6 +36,7 @@ for(const k in PET){const b=document.createElement('button');b.innerHTML=`<img s
 for(const[k,a,s]of HAR){const b=document.createElement('button');b.dataset.k=k;b.dataset.s=s;b.dataset.a=a;if(k==='ozel')b.className='oz';b.onclick=()=>{if(!b.classList.contains('k'))y('hareket',k)};$('har').append(b)}
 for(const i of['pencere','onde','ekranGez','resim','tamGizle','hafif','oto'])$(i).onchange=e=>y('ayarla',{[i]:e.target.checked});$('hareket').onchange=e=>y('ayarla',{hareket:e.target.value});$('boy').oninput=e=>y('ayarla',{boy:+e.target.value});
 $('oyb').onclick=()=>y('hareket','oyuncak');
+$('gos').onclick=()=>y('goster');
 $('gun').onclick=()=>y('guncelle');
 $('gizle').onclick=()=>y('ayarla',{goster:!son.ayar.goster});$('sil').onclick=()=>y('hareket','sil');$('cik').onclick=()=>y('cikis');
 $('bastan').onclick=()=>{const b=$('bastan');if(bek){clearTimeout(bek);bek=0;b.textContent='Bebekliğe döndür';y('hareket','bastan')}else{b.textContent='Emin misin? Yeniden bas';bek=setTimeout(()=>{bek=0;b.textContent='Bebekliğe döndür'},3500)}};
