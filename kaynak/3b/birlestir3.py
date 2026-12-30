@@ -2,7 +2,7 @@ import re
 L=open('v6.html').read().split('\n')
 al=lambda a,b:'\n'.join(L[a-1:b])
 mot=open('motor.js').read(); czz=open('ciz.js').read()
-mot=open('resimler.js').read()+mot
+mot=open('resimler.js').read()+mot+'\n'+open('renk.js').read()
 t='\n'.join([al(1,26),al(27,27),al(28,57),mot,al(99,103),'let alev=[];',al(125,127),czz,al(170,211),al(219,220),al(222,len(L))])
 def r(a,b,n=1):
     global t
