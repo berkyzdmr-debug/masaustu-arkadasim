@@ -1,0 +1,61 @@
+// Masaüstü Arkadaşım: ekranda yalnızca pet gezer, bütün kontroller saatin yanındaki simgenin panosundadır.
+const {app,BrowserWindow,Tray,Menu,nativeImage,ipcMain,screen,powerMonitor}=require('electron');
+const path=require('path'),fs=require('fs'),{spawn}=require('child_process'),G=require('./guncelle.js');
+if(!app.requestSingleInstanceLock()){app.quit();return}
+app.commandLine.appendSwitch('force_high_performance_gpu');app.setAppUserModelId('masaustu.arkadasim');
+const DOS=()=>path.join(app.getPath('userData'),'ayar.json');
+const VARS={tur:'keci',ilerleme:{},boy:1,hareket:'normal',resim:true,pencere:true,hafif:false,tamGizle:true,ekranGez:true,onde:false,oto:true,goster:true};
+let ayar={...VARS},pet,pano,simge,okuyucu,tam=false,sonDurum=null,sonMasa=null,kapaniyor=false,yaz=0,panoKapandi=0;
+function oku(){try{ayar={...VARS,...JSON.parse(fs.readFileSync(DOS(),'utf8'))}}catch{}}
+function kaydet(){clearTimeout(yaz);yaz=setTimeout(simdiYaz,400)}
+function simdiYaz(){clearTimeout(yaz);try{fs.writeFileSync(DOS()+'.yeni',JSON.stringify(ayar));fs.renameSync(DOS()+'.yeni',DOS())}catch{}}
+const gonder=(w,k,v)=>{if(w&&!w.isDestroyed())w.webContents.send(k,v)};
+const DENE=!app.isPackaged,ekranlar=()=>DENE&&process.env.PET_EKRAN?JSON.parse(process.env.PET_EKRAN):screen.getAllDisplays();
+let ekranNo=null;const ekran=()=>ekranlar().find(d=>d.id===ekranNo)||ekranlar().find(d=>d.id===screen.getPrimaryDisplay().id)||ekranlar()[0];
+const alan=(d=ekran())=>{const b={...d.workArea};if(b.height>=d.bounds.height)b.height-=2;return b};
+/* yandaki ekran: önce gerçekten o yanda olan, yoksa (alt alta dizilmişse) herhangi biri */
+function komsu(yon){const e=ekran(),l=ekranlar().filter(d=>d.id!==e.id);if(!l.length)return null;const o=d=>d.bounds.x+d.bounds.width/2,m=o(e),yan=l.filter(d=>yon>0?o(d)>m+50:o(d)<m-50).sort((a,b)=>Math.abs(o(a)-m)-Math.abs(o(b)-m));if(yan.length)return yan[0];return l.find(d=>Math.abs(o(d)-m)<=50)||null}
+const komsular=()=>ayar.ekranGez?{sol:!!komsu(-1),sag:!!komsu(1)}:{sol:false,sag:false};
+function ekranaGec(d,ek){ekranNo=d.id;const a=alan();pet.setBounds(a);const c=screen.getCursorScreenPoint();gonder(pet,'geldin',{...ek,W:a.width,H:a.height,komsu:komsular(),fx:c.x-a.x,fy:c.y-a.y});if(sonMasa){tamBak();masaGonder(sonMasa)}}
+const tamEkran=m=>{if(!m.tam)return false;if(!m.tr)return true;const u=process.platform==='win32'?screen.screenToDipPoint({x:m.tr[0]+20,y:m.tr[1]+20}):{x:m.tr[0]+20,y:m.tr[1]+20},b=ekran().bounds;return u.x>=b.x&&u.x<b.x+b.width&&u.y>=b.y&&u.y<b.y+b.height};
+function tamBak(){const y=tamEkran(sonMasa||{});if(y!==tam){tam=y;gorunur()}}
+const kilit={webPreferences:{preload:path.join(__dirname,'kopru.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false}};
+function petAc(){pet=new BrowserWindow({...alan(),transparent:true,frame:false,resizable:false,movable:false,minimizable:false,maximizable:false,fullscreenable:false,focusable:false,skipTaskbar:true,hasShadow:false,show:false,alwaysOnTop:true,title:'Masaüstü Arkadaşım',...kilit});
+ pet.setAlwaysOnTop(true,'floating');pet.setIgnoreMouseEvents(true,{forward:true});pet.loadFile(path.join(__dirname,'pet.html'));
+ pet.webContents.on('did-finish-load',()=>{gonder(pet,'ayar',ayar);gonder(pet,'komsu',komsular());if(sonMasa)masaGonder(sonMasa);gorunur()});
+ pet.webContents.on('render-process-gone',()=>{if(!kapaniyor)setTimeout(()=>{if(!pet.isDestroyed())pet.destroy();petAc()},1500)})}
+function gorunur(){if(!pet||pet.isDestroyed())return;const g=ayar.goster&&!(tam&&ayar.tamGizle);if(g&&!pet.isVisible()){pet.showInactive();sirala(1)}if(!g&&pet.isVisible())pet.hide();gonder(pet,'dur',!g);if(!g)pet.setIgnoreMouseEvents(true);else pet.setIgnoreMouseEvents(true,{forward:true});panoGonder()}
+function panoAc(){pano=new BrowserWindow({width:372,height:640,frame:false,resizable:false,movable:false,minimizable:false,maximizable:false,fullscreenable:false,skipTaskbar:true,show:false,alwaysOnTop:true,backgroundColor:'#132a31',title:'Arkadaşımın panosu',...kilit});
+ pano.loadFile(path.join(__dirname,'pano.html'));pano.on('blur',()=>{if(process.env.PANO_KAL)return;pano.hide();panoKapandi=Date.now()});pano.on('close',e=>{if(!kapaniyor){e.preventDefault();pano.hide()}});pano.webContents.on('did-finish-load',panoGonder)}
+function panoGoster(){if(!pano||pano.isDestroyed())return;if(pano.isVisible()){pano.hide();return}if(Date.now()-panoKapandi<250)return;const b=simge?simge.getBounds():{x:0,y:0,width:0},d=screen.getPrimaryDisplay(),a=d.workArea,w=372,h=Math.min(640,a.height-16);let x=b.width?Math.round(b.x+b.width/2-w/2):a.x+a.width-w-10;x=Math.max(a.x+8,Math.min(a.x+a.width-w-8,x));const y=b.y&&b.y<a.y+a.height/2&&b.y<a.y?a.y+8:a.y+a.height-h-8;pano.setBounds({x,y,width:w,height:h});panoGonder();pano.show();pano.focus()}
+function panoGonder(){gonder(pano,'durum',{ayar,durum:sonDurum,oku:okuDur,fps:fpsTani,ekranSay:ekranlar().length,tam,surum:app.getVersion(),gun,yeniSurum:gunBil&&gunBil.surum})}
+function otoAyar(){if(process.platform!=='win32'||!app.isPackaged)return;app.setLoginItemSettings({openAtLogin:!!ayar.oto,name:'MasaustuArkadasim',path:process.execPath,args:['--acilis']})}
+/* masaüstü okuyucusu: pencere ve simge yerleri (yalnızca okur) */
+function okuyucuAc(){if(process.platform!=='win32')return;const y=path.join(process.resourcesPath,'masa.exe');if(!fs.existsSync(y)){okuHata('masa.exe yok');return}let art='';try{okuyucu=spawn(y,[String(process.pid)],{windowsHide:true,stdio:['pipe','pipe','ignore']})}catch{return}
+ okuyucu.stdin.on('error',()=>{});okuyucu.stdout.on('data',d=>{art+=d;let i;while((i=art.indexOf('\n'))>=0){const s=art.slice(0,i);art=art.slice(i+1);try{masaGeldi(JSON.parse(s))}catch{}}if(art.length>2e5)art=''});okuyucu.on('error',e=>okuHata('acilmadi '+(e.code||'')));okuyucu.on('exit',k=>{okuyucu=null;if(!kapaniyor)okuHata('kapandi '+k);if(!kapaniyor)setTimeout(okuyucuAc,8000)})}
+/* arkadaş masaüstünde yaşar: masaüstü öndeyken görünür, uygulama öne gelince arkasında kalır */
+let masaOnde=true,sira=null,sonTik=0;function sirala(z){if(!pet||pet.isDestroyed()||!pet.isVisible())return;const ust=ayar.onde||masaOnde||(!okuyucu&&!DENE);if(!z&&ust===sira)return;sira=ust;pet.setAlwaysOnTop(ust,'floating');gonder(pet,'onde',ust);if(!ust&&okuyucu){const h=pet.getNativeWindowHandle(),v=h.length>=8?h.readBigUInt64LE(0):BigInt(h.readUInt32LE(0));try{okuyucu.stdin.write('alt '+v+'\n')}catch{}}}
+let gun={durum:'bos'},gunBil=null;
+async function gunBas(){if(gun.durum==='bak'||gun.durum==='iniyor')return;const s=(d,m)=>{gun={durum:d,mesaj:m};panoGonder()};try{if(gun.durum==='var'&&gunBil){s('iniyor','İndiriliyor…');await G.uygula(gunBil,async()=>{kapaniyor=true;simdiYaz();try{okuyucu&&okuyucu.kill()}catch{}await new Promise(r=>setTimeout(r,500))});s('iniyor','Kuruldu, yeniden açılıyor…');setTimeout(()=>{if(DENE&&process.env.PET_DENE)return;app.relaunch({args:process.argv.slice(1).filter(a=>a!=='--acilis').concat('--guncellendi')});app.exit(0)},600);return}
+ s('bak','Bakılıyor…');gunBil=await G.denetle();if(!gunBil.var)s('yok','En yeni sürümü kullanıyorsun.');else if(gunBil.kur)s('kur','Bu sürüm için kurulum dosyasını yeniden çalıştırman gerekiyor.');else s('var',(gunBil.yenilik||[]).join(' • '))}catch(e){const x=String(e&&e.message||e);kapaniyor=false;if(!okuyucu)okuyucuAc();s('hata',/net::|abort|fetch/i.test(x)?'İnternete ulaşılamadı. Bağlantını kontrol et.':x==='yok'?'Güncelleme deposu bulunamadı.':'Olmadı: '+x)}}
+let okuDur='',fpsTani=null;const okuHata=s=>{okuDur=s;panoGonder()};
+function masaGeldi(m){okuDur='';if(!m.p)return;sonMasa=m;tamBak();if(m.on===0||m.on===1)masaOnde=m.on===1;sirala();masaGonder(m)}
+function masaGonder(m){const a=alan(),k=ekran().scaleFactor||1,cv=(x,y)=>process.platform==='win32'?screen.screenToDipPoint({x,y}):{x:x/k,y:y/k};
+ const p=(m.p||[]).map(([id,l,t,r,b,z])=>{const u=cv(l,t),v=cv(r,b);return{id,x:u.x-a.x,y:u.y-a.y,x2:v.x-a.x,y2:v.y-a.y,z}}),i=(m.i||[]).map(([x,y,g,w])=>{const u=cv(x,y),v=w?cv(x+w,y):null;return{x:u.x-a.x,y:u.y-a.y,w:v?v.x-u.x:0,g}});gonder(pet,'masa',{on:ayar.onde||masaOnde?1:0,p,i,hata:m.h||'',yontem:m.y||''})}
+function simgeAc(){simge=new Tray(nativeImage.createFromPath(path.join(__dirname,process.platform==='win32'?'simge.ico':'simge.png')));simge.setToolTip('Masaüstü Arkadaşım');simge.on('click',panoGoster);simge.on('double-click',()=>{});menuKur()}
+function menuKur(){if(!simge)return;simge.setContextMenu(Menu.buildFromTemplate([{label:'Panoyu aç',click:panoGoster},{label:ayar.goster?'Arkadaşımı gizle':'Arkadaşımı göster',click:()=>ayarla({goster:!ayar.goster})},{type:'separator'},{label:'Çıkış',click:cik}]))}
+function ayarla(y){for(const k in y)if(k in VARS)ayar[k]=y[k];kaydet();gonder(pet,'ayar',ayar);gonder(pet,'komsu',komsular());if('oto'in y)otoAyar();gorunur();sirala(1);if(sonMasa)masaGonder(sonMasa);menuKur();panoGonder()}
+function cik(){kapaniyor=true;simdiYaz();try{okuyucu&&okuyucu.kill()}catch{}app.quit()}
+const kim=(e,w)=>w&&!w.isDestroyed()&&e.sender===w.webContents;
+ipcMain.on('tikla',(e,v)=>{if(kim(e,pet))pet.setIgnoreMouseEvents(!v,{forward:true})});
+ipcMain.on('petDurum',(e,d)=>{if(!kim(e,pet))return;sonDurum=d;if(!G.oldu){G.oldu=1;try{G.tamam()}catch{}}if(d.ilerleme){ayar.ilerleme=d.ilerleme;kaydet()}if(pano&&!pano.isDestroyed()&&pano.isVisible())panoGonder()});
+ipcMain.on('ayarla',(e,y)=>{if(kim(e,pano)&&y&&typeof y==='object')ayarla(y)});
+ipcMain.on('hareket',(e,k)=>{if(!kim(e,pano))return;if(!ayar.goster)ayarla({goster:true});k=String(k);if(k==='gel'){const c=screen.getCursorScreenPoint(),h=ekranlar().find(d=>c.x>=d.bounds.x&&c.x<d.bounds.x+d.bounds.width&&c.y>=d.bounds.y&&c.y<d.bounds.y+d.bounds.height);if(h&&h.id!==ekran().id){hedef=h.id;return gonder(pet,'hareket','gecgel:'+(h.bounds.x+h.bounds.width/2<ekran().bounds.x+ekran().bounds.width/2?-1:1))}}gonder(pet,'hareket',k)});
+let hedef=null;ipcMain.on('gec',(e,v)=>{if(!kim(e,pet)||!v)return;const yon=v.yon<0?-1:1,d=ekranlar().find(q=>q.id===hedef&&q.id!==ekran().id)||komsu(yon);hedef=null;if(!d){gonder(pet,'geldin',{iptal:1,yon});return}ekranaGec(d,{yon,tut:!!v.tut})});
+ipcMain.on('tani',(e,v)=>{if(kim(e,pet)){fpsTani=v;if(pano&&!pano.isDestroyed()&&pano.isVisible())panoGonder()}});ipcMain.on('guncelle',e=>{if(kim(e,pano))gunBas()});ipcMain.on('cikis',e=>{if(kim(e,pano))cik()});
+app.on('second-instance',panoGoster);app.on('window-all-closed',()=>{});app.on('before-quit',()=>{kapaniyor=true;simdiYaz();try{okuyucu&&okuyucu.kill()}catch{}});
+app.on('web-contents-created',(_,c)=>{c.setWindowOpenHandler(()=>({action:'deny'}));c.on('will-navigate',e=>e.preventDefault())});
+app.whenReady().then(()=>{const ilk=!fs.existsSync(DOS());oku();petAc();panoAc();simgeAc();okuyucuAc();if(ilk||ayar.oto)otoAyar();
+ const yer=()=>{if(pet&&!pet.isDestroyed()){pet.setBounds(alan());gonder(pet,'komsu',komsular());if(sonMasa)masaGonder(sonMasa)}};screen.on('display-metrics-changed',yer);screen.on('display-added',yer);screen.on('display-removed',yer);
+ powerMonitor.on('lock-screen',()=>gonder(pet,'dur',true));powerMonitor.on('unlock-screen',gorunur);powerMonitor.on('resume',gorunur);
+ if((ilk&&!process.argv.includes('--acilis'))||process.argv.includes('--guncellendi'))pano.webContents.once('did-finish-load',()=>setTimeout(()=>{if(!pano.isVisible())panoGoster()},900));kaydet();if(DENE&&process.env.PET_DENE)require(process.env.PET_DENE)({app,get pet(){return pet},get pano(){return pano},masaGeldi,panoGoster,ayarla,ayar:()=>ayar,cik})});
