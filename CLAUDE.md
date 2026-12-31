@@ -1,5 +1,5 @@
 # Masaüstü Arkadaşım
-Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
+Kullanıcıyla Türkçe, kısa ve sade konuş. Son durum ve açık işler `DEVIR.md` içinde; bir iş bitince onu güncelle. Electron 45.8.3, Windows.
 
 ## Harita
 - `uygulama/`: çalışan program, güncelleme buradan iner. `main.js` pencereler, simge, ayarlar; `pano.html` pano; `guncelle.js` güncelleme; `basla.js` açılış ve geri alma. `pet.html` ve `masa.exe` ÜRETİLİR, elle değiştirme.
@@ -8,7 +8,7 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Electron 45.8.3, Windows.
 
 ## Değişiklik ve yayın
 1. `bash kaynak/derle.sh`
-2. Dene: `kaynak/dene*.js` sahte masaüstü denemeleridir (Linux'ta electron + xvfb, `PET_DENE=<dosya>`; iki ekran için `PET_EKRAN`).
+2. Dene: `bash kaynak/dene.sh 10 12 18`; iki ekranla `EKRAN=2 bash kaynak/dene.sh 11 19 20`. Son satır `HATALAR []` olmalı. Her deneme dosyasının ilk satırı neyi denediğini yazar.
 3. `python3 kaynak/yayin.py 1.0.17 "yenilik"` sürümü, `surum.json` ve kurulum zip'ini yazar.
 4. main dalına göndermek YAYINDIR: panodaki düğme herkese bu sürümü verir. Kullanıcı istemeden gönderme.
 
