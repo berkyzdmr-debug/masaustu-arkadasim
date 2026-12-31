@@ -24,3 +24,4 @@ Kullanıcıyla Türkçe, kısa ve sade konuş. Son durum ve açık işler `DEVIR
 - Kullanıcının ileriye dönük fikri: aile mantığı (birden çok pet). Şimdilik tek pet.
 - Renkler: `kaynak/3b/renk.js`. Yeni renk eklenince `node kaynak/portre.js <klasör>` ve `python3 kaynak/portre.py <klasör>` ile portresi üretilir, `uygulama/pano.html` içindeki RENK listesine de adı yazılır (`dene17.js` eşleşmeyi denetler).
 - Bakım: `kaynak/bakim.js` (ihtiyaçlar, mama, fırça, küsme). Sayfaya bağlandığı yerler `kaynak/bakim_yama.json`. Kural: pet küser ama asla ölmez; uygulama kapalıyken ihtiyaçlar 35'in altına düşmez.
+- Blender parçaları: `kaynak/blender/ragnar.py` (sanal ortamda `pip install bpy`), çıktısı `kaynak/3b/model_ragnar.js` ÜRETİLİR. Renk kaydındaki `model` alanı hangi modelin kullanılacağını seçer; alan yoksa pet kodla çizilen parçalarla çıkar.
