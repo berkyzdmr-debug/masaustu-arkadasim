@@ -104,7 +104,7 @@ kes("function kare(){","\n","var fxVar=1;function kare(){const fx=!UC||duman.len
 kes("function dongu(z){","\n","""let KALITE=2,ORTU=0,olc=[],gosterFps=0,fpsN=0,fpsT=0;
 function dongu(z){if(window.DUR){son=z;setTimeout(()=>requestAnimationFrame(dongu),400);return}if(ORTU){const dt=Math.min(.25,(z-son)/1000||0);son=z;adim(dt);yatCiz();setTimeout(()=>requestAnimationFrame(dongu),yt&&yt.el?16:200);return}
  requestAnimationFrame(dongu);const sakin=!p.hava&&!p.kol&&!p.kalem&&Math.abs(p.vx)<4&&!alev.length&&!(oy&&(oy.el||oy.vx||oy.vy)),hed=Math.min(KARE,p.mod==='uyu'?20:sakin?30:60);if(z-son<1000/hed-3)return;const ara1=z-son;son=z;fpsN++;if(z-fpsT>2000){gosterFps=Math.round(fpsN*1000/(z-fpsT));fpsN=0;fpsT=z;window.fpsHed=hed}
- if(hed===60&&ara1<400){olc.push(ara1);if(olc.length>=50){const o=olc.sort((a,b)=>a-b)[35];olc=[];if(o>25&&KALITE>0){KALITE--;U3.kalite(KALITE);window.kopru?.yolla('tani',taniMetni())}}}
+ if(hed===60&&ara1<400){olc.push(ara1);if(olc.length>=50){const o=olc.sort((a,b)=>a-b)[35];olc=[];if(o>25){if(KALITE>0){KALITE--;U3.kalite(KALITE)}else KARE=30;window.kopru?.yolla('tani',taniMetni())}}}
  adim(Math.min(.05,ara1/1000||0));kare()}requestAnimationFrame(dongu);
 const taniMetni=()=>({fps:gosterFps,kal:KALITE,kart:UC?U3.kart().replace(/^ANGLE \\\\(|\\\\)$/g,'').slice(0,80):'2B'});setInterval(()=>{if(!window.DUR&&!ORTU)window.kopru?.yolla('tani',taniMetni())},5000);""")
 i=t.index("/* ---- yönetim ---- */");t=t[:i]+open('oyuncak.js').read()+t[i:];kes('function*uyuS(){','\n','');t=t.replace('/* ---- yönetim ---- */',open('yatak.js').read()+open('merak.js').read()+open('fare.js').read()+open('bakim.js').read()+'/* ---- yönetim ---- */',1)
