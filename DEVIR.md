@@ -1,4 +1,4 @@
-# Devir notu (31.12.2026, sürüm 1.0.16)
+# Devir notu (31.12.2026, sürüm 1.0.17)
 
 Kullanıcı bu işi uzun bir sohbetten ayrı bir oturuma taşıdı. Önce bunu, sonra `CLAUDE.md` dosyasını oku.
 
@@ -19,7 +19,7 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Fareyle oyun, isim değiştirme (1.0.12), renkler (1.0.13), bakım ve elden besleme (1.0.14)
 - Öbür ekrana geçen fareyi takip (1.0.15), yatak ile fare ayrı ekrandayken uyku (1.0.16)
 
-## Hazır, yayınlanmadı
+## 1.0.17 ile yayınlandı, gerçek Windows'ta sonucu bekleniyor
 - Ragnar: kullanıcının fotoğrafını gönderdiği beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
 - Petlerin görünüşü (`u3.js`, Blender'sız): yumuşak kenarlı dolgun tüy, derin göz, tüyün üstüne çıkan tasma; bütün portreler yenilendi. Kürk katları azaltıldı, üçgen sayısı %17-20 düştü, buluttaki çizim süresi aynı kaldı. Gerçek ekran kartında ölçülmedi.
 - Bütün petler Blender'da modellendi (`kaynak/blender/petler.py` -> `3b/model.js`): dolgun yanak, görünen ağız, oyuk kulak, parmaklı pati. Yayındaki 1.0.16'ya göre tüylü petlerde %68-77 az üçgen. Çizim programları artık saklanıyor (`SAKLI`), pet değişimi bulutta 0,5 sn yerine 0,3 sn; ilk açılış ~1 sn sürebilir.
