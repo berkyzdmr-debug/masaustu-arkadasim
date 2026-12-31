@@ -9,7 +9,7 @@ Kullanıcı bu işi uzun bir sohbetten ayrı bir oturuma taşıdı. Önce bunu, 
 - Bilgisayarı: GTX 1650 4 GB, iki ekran, 1920x1080, ölçek %100.
 
 ## Olanlar
-Beş pet (keçi, kedi, tilki, panda, ejderha), 31 renk, yaşla açılan hareketler, oyuncaklar, yataklar, bakım (mama, oyun, uyku, fırça), simge ve pencere parkuru, tutup fırlatma, ekranlar arası geçiş, fareyi takip ve fareyle oyun, çöp ve klasör merakı, saat başı şekerleme, isim verme, güncelleme düğmesi.
+Beş pet (keçi, kedi, tilki, panda, ejderha), 32 renk, yaşla açılan hareketler, oyuncaklar, yataklar, bakım (mama, oyun, uyku, fırça), simge ve pencere parkuru, tutup fırlatma, ekranlar arası geçiş, fareyi takip ve fareyle oyun, çöp ve klasör merakı, saat başı şekerleme, isim verme, güncelleme düğmesi.
 
 ## Kullanıcının çalıştığını söyledikleri
 Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme.
@@ -18,6 +18,10 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Çöp kutusuna ve klasöre dosya atınca koşması, simgenin sallanması (1.0.12)
 - Fareyle oyun, isim değiştirme (1.0.12), renkler (1.0.13), bakım ve elden besleme (1.0.14)
 - Öbür ekrana geçen fareyi takip (1.0.15), yatak ile fare ayrı ekrandayken uyku (1.0.16)
+
+## Hazır, yayınlanmadı
+- Ragnar: kullanıcının fotoğrafını gönderdiği beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
+- `dene17.js` bulutta "FARK" yazabiliyor: ekran bir önceki rengi gösterirken bakıyor. 1.0.16'da da aynı.
 
 ## Konuşulan fikirler (yapılmadı)
 - Aile: birden çok pet. Kullanıcı ileride istiyor.
