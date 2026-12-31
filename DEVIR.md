@@ -22,7 +22,7 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 ## Hazır, yayınlanmadı
 - Ragnar: kullanıcının fotoğrafını gönderdiği beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
 - Petlerin görünüşü (`u3.js`, Blender'sız): yumuşak kenarlı dolgun tüy, derin göz, tüyün üstüne çıkan tasma; bütün portreler yenilendi. Kürk katları azaltıldı, üçgen sayısı %17-20 düştü, buluttaki çizim süresi aynı kaldı. Gerçek ekran kartında ölçülmedi.
-- Kullanıcı görselleri Blender ile yapmak istiyordu; bulut ortamında Blender hazır gelmiyor.
+- Kullanıcı görselleri Blender ile yapmak istiyordu; bulutta hazır gelmiyor ama sanal ortamda `pip install bpy` ile kuruluyor (5.3.1 açıldı, henüz model yapılmadı).
 - `dene17.js` bulutta "FARK" yazabiliyor: ekran bir önceki rengi gösterirken bakıyor. 1.0.16'da da aynı.
 
 ## Konuşulan fikirler (yapılmadı)
