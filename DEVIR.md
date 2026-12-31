@@ -22,7 +22,8 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 ## Hazır, yayınlanmadı
 - Ragnar: kullanıcının fotoğrafını gönderdiği beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
 - Petlerin görünüşü (`u3.js`, Blender'sız): yumuşak kenarlı dolgun tüy, derin göz, tüyün üstüne çıkan tasma; bütün portreler yenilendi. Kürk katları azaltıldı, üçgen sayısı %17-20 düştü, buluttaki çizim süresi aynı kaldı. Gerçek ekran kartında ölçülmedi.
-- Ragnar'ın kafası, kulakları, gövdesi ve patileri Blender'da modellendi (`kaynak/blender/ragnar.py` -> `3b/model_ragnar.js`, bağlantı `renk.js` içindeki `model`). Önceki haline göre %41 az üçgen, bulutta yaklaşık %20 hızlı. Tüyü ve hareketi yine `u3.js` yapıyor. Kullanıcı beğenirse öbür petler de böyle yapılacak.
+- Bütün petler Blender'da modellendi (`kaynak/blender/petler.py` -> `3b/model.js`): dolgun yanak, görünen ağız, oyuk kulak, parmaklı pati. Yayındaki 1.0.16'ya göre tüylü petlerde %68-77 az üçgen. Çizim programları artık saklanıyor (`SAKLI`), pet değişimi bulutta 0,5 sn yerine 0,3 sn; ilk açılış ~1 sn sürebilir.
+- Denemeleri aynı anda 3'ten çok koşma: `dene21.js` o zaman yanlış hata veriyor.
 - Karıncalanma (kullanıcı bildirdi, 31.12): tüy telleri ekranda 1 pikselden inceydi; program kasılma görünce kaliteyi düşürünce iyice artıyordu. Artık tel ve pul ekran boyuna göre kalınlaşıyor (`uPx`), iç desen yumuşak, varsayılan kat sayısı düşük (`KL`). En düşük kalitede de kasılırsa 30 kareye iniyor (`yap.py`, denenmedi). Kullanıcı isteği: düşük bilgisayarlar da kaldırmalı.
 - `dene17.js` bulutta "FARK" yazabiliyor: ekran bir önceki rengi gösterirken bakıyor. 1.0.16'da da aynı.
 
