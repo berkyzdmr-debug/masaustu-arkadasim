@@ -1,12 +1,11 @@
 # Devir notu (31.12.2026, sürüm 1.0.17)
 
-Kullanıcı bu işi uzun bir sohbetten ayrı bir oturuma taşıdı. Önce bunu, sonra `CLAUDE.md` dosyasını oku.
+Önce bunu, sonra `CLAUDE.md` dosyasını oku.
 
-## Kullanıcıyla çalışma
-- Türkçe, kısa, sade. Terimleri açıkla. Sesle yazdığı için kelimeler bozulabilir; "Cloud" Claude demektir.
-- İstediği her değişiklik şimdiye kadar şöyle ilerledi: yap, dene, testler geçince yayınla, "Güncellemeleri denetle"ye basmasını söyle.
-- Gerçek Windows'u yalnız o deniyor. Sorun olursa panonun altındaki "Tanı" satırının ekran görüntüsünü iste; en hızlı teşhis o.
-- Bilgisayarı: GTX 1650 4 GB, iki ekran, 1920x1080, ölçek %100.
+## Çalışma biçimi
+- Her değişiklik şöyle ilerler: yap, dene, onay alınca yayınla, panodan "Güncellemeleri denetle".
+- Gerçek Windows denemesi bulutta yapılamaz. Sorun olursa panonun altındaki "Tanı" satırının ekran görüntüsü en hızlı teşhistir.
+- Bu depo herkese açık: notlara kişisel bilgi yazma.
 
 ## Olanlar
 Beş pet (keçi, kedi, tilki, panda, ejderha), 32 renk, yaşla açılan hareketler, oyuncaklar, yataklar, bakım (mama, oyun, uyku, fırça), simge ve pencere parkuru, tutup fırlatma, ekranlar arası geçiş, fareyi takip ve fareyle oyun, çöp ve klasör merakı, saat başı şekerleme, isim verme, güncelleme düğmesi.
@@ -20,7 +19,7 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Öbür ekrana geçen fareyi takip (1.0.15), yatak ile fare ayrı ekrandayken uyku (1.0.16)
 
 ## 1.0.17 ile yayınlandı, gerçek Windows'ta sonucu bekleniyor
-- Ragnar: kullanıcının fotoğrafını gönderdiği beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
+- Ragnar: gerçek bir kediden esinlenen beyaz kedi, yeni kedi rengi (`ragnar`). Adı değiştirilemez (kullanıcının isteği); kilit `uygulama/pano.html` içindeki `SABIT` listesinde, denemesi `dene21.js`.
 - Petlerin görünüşü (`u3.js`, Blender'sız): yumuşak kenarlı dolgun tüy, derin göz, tüyün üstüne çıkan tasma; bütün portreler yenilendi. Kürk katları azaltıldı, üçgen sayısı %17-20 düştü, buluttaki çizim süresi aynı kaldı. Gerçek ekran kartında ölçülmedi.
 - Bütün petler Blender'da modellendi (`kaynak/blender/petler.py` -> `3b/model.js`): dolgun yanak, görünen ağız, oyuk kulak, parmaklı pati. Yayındaki 1.0.16'ya göre tüylü petlerde %68-77 az üçgen. Çizim programları artık saklanıyor (`SAKLI`), pet değişimi bulutta 0,5 sn yerine 0,3 sn; ilk açılış ~1 sn sürebilir.
 - Denemeleri aynı anda 3'ten çok koşma: `dene21.js` o zaman yanlış hata veriyor.
