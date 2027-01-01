@@ -32,6 +32,7 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 
 ## Telefon sürümü (Android, hazırlanıyor)
 - Ekranda gezen pet, kullanıcı seçti. Simge/pencere parkuru, yatak ve çöp merakı yok. iPhone'da bu tür pet yapılamaz.
+- 0.1.0 APK'sı Android 11 sanal telefonda denendi: kurulum, pano, gezme, parmakla sürükleme. Gerçek telefonda, Android 12+ üzerinde, pil ve hız, güncelleme düğmesi (yayın olmadığı için) denenmedi. Yayınlanmadı.
 - Linux güncelleme düğmesi bulutta denendi, çalıştı (1.0.1 -> 1.0.18).
 
 ## Konuşulan fikirler (yapılmadı)
