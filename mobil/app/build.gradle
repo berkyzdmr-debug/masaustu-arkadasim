@@ -1,0 +1,18 @@
+plugins{id 'com.android.application'}
+def anahtar=System.getenv('EA_ANAHTAR')
+android{
+ namespace 'com.ekranarkadasim'
+ compileSdk 35
+ defaultConfig{applicationId 'com.ekranarkadasim';minSdk 26;targetSdk 35;versionCode 1;versionName '0.1.0'}
+ signingConfigs{if(anahtar)yayin{storeFile file(anahtar);storePassword System.getenv('EA_SIFRE');keyAlias 'arkadas';keyPassword System.getenv('EA_SIFRE')}}
+ buildTypes{release{minifyEnabled false;if(anahtar)signingConfig signingConfigs.yayin}}
+ compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
+ sourceSets{main{assets.srcDirs=[layout.buildDirectory.dir('sayfalar').get().asFile]}}
+ dependenciesInfo{includeInApk false;includeInBundle false}
+}
+/* sayfalar uygulama/ klasöründen alınır, telefona uyarlanır */
+def sayfalar=tasks.register('sayfalar',Exec){commandLine 'python3',"$rootDir/hazirla.py",layout.buildDirectory.dir('sayfalar').get().asFile.path}
+/* GÜVENLİK KİLİDİ: yasak izin ya da ekran okuma kodu varsa uygulama üretilmez */
+def guvenlik=tasks.register('guvenlik',Exec){commandLine 'python3',"$rootDir/guvenlik.py"}
+tasks.named('preBuild'){dependsOn sayfalar,guvenlik}
+tasks.configureEach{t->if(t.name=='assembleRelease'||t.name=='assembleDebug')t.doLast{exec{commandLine 'python3',"$rootDir/guvenlik.py",'--apk',layout.buildDirectory.dir('outputs/apk').get().asFile.path}}}

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="ad">Ekran Arkadaşım</string>
+<style name="Pano" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">#132a31</item><item name="android:statusBarColor">#132a31</item><item name="android:navigationBarColor">#132a31</item></style></resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telefonun uyguladığı ağ sınırı: hiçbir sunucuya güvenilmez (base-config boş), yalnız güncellemenin durduğu adres hariç. Şifresiz bağlantı tümden yasak. -->
+<network-security-config>
+ <base-config cleartextTrafficPermitted="false"><trust-anchors/></base-config>
+ <domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">raw.githubusercontent.com</domain><trust-anchors><certificates src="system"/></trust-anchors></domain-config>
+</network-security-config>

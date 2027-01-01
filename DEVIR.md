@@ -30,6 +30,10 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Bulutta (X11, openbox + pcmanfm) kurulum, açılış, pencere üstüne çıkma, fareyle tutma, arkaya/öne geçme, otomatik açılış ve kaldırma denendi. Gerçek Linux masaüstünde (GNOME, KDE, Wayland), sistem simgesinde, çok ekranda ve ölçeklemede denenmedi.
 - GNOME'da sistem simgesi görünmeyebilir; uygulamayı menüden yeniden açmak panoyu açar.
 
+## Telefon sürümü (Android, hazırlanıyor)
+- Ekranda gezen pet, kullanıcı seçti. Simge/pencere parkuru, yatak ve çöp merakı yok. iPhone'da bu tür pet yapılamaz.
+- Linux güncelleme düğmesi bulutta denendi, çalıştı (1.0.1 -> 1.0.18).
+
 ## Konuşulan fikirler (yapılmadı)
 - Aile: birden çok pet. Kullanıcı ileride istiyor.
 - Mevsime göre kıyafet; hızlı yazarken heyecanlanma, uzun süre dokunulmayınca sıkılma. Yalnız önerildi, istenmedi.
