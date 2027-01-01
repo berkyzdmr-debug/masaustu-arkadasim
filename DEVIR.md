@@ -26,6 +26,10 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Karıncalanma (kullanıcı bildirdi, 31.12): tüy telleri ekranda 1 pikselden inceydi; program kasılma görünce kaliteyi düşürünce iyice artıyordu. Artık tel ve pul ekran boyuna göre kalınlaşıyor (`uPx`), iç desen yumuşak, varsayılan kat sayısı düşük (`KL`). En düşük kalitede de kasılırsa 30 kareye iniyor (`yap.py`, denenmedi). Kullanıcı isteği: düşük bilgisayarlar da kaldırmalı.
 - `dene17.js` bulutta "FARK" yazabiliyor: ekran bir önceki rengi gösterirken bakıyor. 1.0.16'da da aynı.
 
+## Hazır, yayınlanmadı: Linux deneme sürümü
+- Bulutta (X11, openbox + pcmanfm) kurulum, açılış, pencere üstüne çıkma, fareyle tutma, arkaya/öne geçme, otomatik açılış ve kaldırma denendi. Gerçek Linux masaüstünde (GNOME, KDE, Wayland), sistem simgesinde, çok ekranda ve ölçeklemede denenmedi.
+- GNOME'da sistem simgesi görünmeyebilir; uygulamayı menüden yeniden açmak panoyu açar.
+
 ## Konuşulan fikirler (yapılmadı)
 - Aile: birden çok pet. Kullanıcı ileride istiyor.
 - Mevsime göre kıyafet; hızlı yazarken heyecanlanma, uzun süre dokunulmayınca sıkılma. Yalnız önerildi, istenmedi.

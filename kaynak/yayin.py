@@ -13,3 +13,9 @@ z.write('kur/KUR.bat',a+'KUR.bat')
 for f in('kur.ps1','kaldir.ps1'):z.write('kur/'+f,a+'dosyalar/'+f)
 for f in sorted(os.listdir('uygulama')):z.write('uygulama/'+f,a+'dosyalar/'+(f if f=='masa.exe' else 'app/'+f))
 z.close()
+import tarfile
+def izin(t):t.uid=t.gid=0;t.uname=t.gname='';t.mode=0o755 if t.name.endswith('.sh') else 0o644;return t
+with tarfile.open('MasaustuArkadasim-Linux.tar.gz','w:gz') as t:
+    for f in('kur.sh','baslat.sh'):t.add('kur/linux/'+f,a+f,filter=izin)
+    for f in sorted(os.listdir('uygulama')):
+        if f not in('masa.exe','simge.ico'):t.add('uygulama/'+f,a+'app/'+f,filter=izin)
