@@ -1,11 +1,9 @@
 {
- "surum": "1.0.17",
+ "surum": "1.0.18",
  "altyapi": "45.8.3",
  "yenilik": [
-  "Yeni kedi: Ragnar",
-  "Bütün petlerin görünüşü yenilendi",
-  "Tüylerdeki karıncalanma giderildi",
-  "Bilgisayarı daha az yoruyor"
+  "Linux için deneme sürümü çıktı",
+  "Windows'ta görünen bir değişiklik yok"
  ],
  "dosyalar": {
   "basla.js": "b6f030086a8c07c74cc35bb200307744ce9d03602a3ae9ab90b297d0d03a4443",
@@ -16,9 +14,10 @@
   "k_panda.png": "d1d0f9d2a3788500aa6e713d840e95f7fd67f93d2a118d1c262638fa6eea97bc",
   "k_tilki.png": "a1904bc742e4238f8fe7edf02811a558b9be4d9774c0958e8e187f1f08296aba",
   "kopru.js": "0ae48042cd6b31dae169aa5e6821aaa39154a7984aa11d98b1bac0b98114f5a6",
-  "main.js": "8e7d855f6c79b724343f3c998b856becfe131f7b7c7d30bc343a3b994df75651",
+  "main.js": "f9bd3bba6bdf754998ee8c40f59a1de2ec1f9bea7fbb28f6698d7b1e88d88694",
   "masa.exe": "b67dcf18e7551b577f2749811cb88505de4c7cab778768e7f1742be1f3484e6a",
-  "package.json": "a7049b19ea0ef0a7d266c4a46e3e19e67d8b319d3d8258f106d3e1fa779ba2c6",
+  "masa_linux.js": "1c8d9c43434239d77842cd1222ec3f77d02735c336eaaad25f5ecf55ee83352e",
+  "package.json": "3b8369ba6a9188cf062fcc927915c7ef0427cced40a2928f2719f06736ca149f",
   "pano.html": "2a85736057c1bc894b3d303c277f4c03e14d0b066d632c3a16fb9e4641a9782d",
   "pet.html": "d1e272f138dc10d8de95d552f46902705c8bb1963713eb3aee64c03ae9b6eabb",
   "r_ejder_altin.png": "3824c58379daa832ca5f42d746f2fcd6f60b1e053a2f60df12ff0fc3935cf5ce",

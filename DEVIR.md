@@ -1,4 +1,4 @@
-# Devir notu (31.12.2026, sürüm 1.0.17)
+# Devir notu (31.12.2026, sürüm 1.0.18)
 
 Önce bunu, sonra `CLAUDE.md` dosyasını oku.
 
@@ -26,7 +26,7 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Karıncalanma (kullanıcı bildirdi, 31.12): tüy telleri ekranda 1 pikselden inceydi; program kasılma görünce kaliteyi düşürünce iyice artıyordu. Artık tel ve pul ekran boyuna göre kalınlaşıyor (`uPx`), iç desen yumuşak, varsayılan kat sayısı düşük (`KL`). En düşük kalitede de kasılırsa 30 kareye iniyor (`yap.py`, denenmedi). Kullanıcı isteği: düşük bilgisayarlar da kaldırmalı.
 - `dene17.js` bulutta "FARK" yazabiliyor: ekran bir önceki rengi gösterirken bakıyor. 1.0.16'da da aynı.
 
-## Hazır, yayınlanmadı: Linux deneme sürümü
+## 1.0.18: Linux deneme sürümü (yayında, gerçek bilgisayarda sonucu bekleniyor)
 - Bulutta (X11, openbox + pcmanfm) kurulum, açılış, pencere üstüne çıkma, fareyle tutma, arkaya/öne geçme, otomatik açılış ve kaldırma denendi. Gerçek Linux masaüstünde (GNOME, KDE, Wayland), sistem simgesinde, çok ekranda ve ölçeklemede denenmedi.
 - GNOME'da sistem simgesi görünmeyebilir; uygulamayı menüden yeniden açmak panoyu açar.
 
@@ -36,4 +36,5 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Uygulamayı imzalama ve tanıtım sayfası: kullanıcı "şimdilik dursun, açılma işi sonunda" dedi.
 
 ## İndirme
-https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/MasaustuArkadasim.zip
+Linux: https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/MasaustuArkadasim-Linux.tar.gz
+Windows: https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/MasaustuArkadasim.zip
