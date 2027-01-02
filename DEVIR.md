@@ -30,9 +30,9 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 - Bulutta (X11, openbox + pcmanfm) kurulum, açılış, pencere üstüne çıkma, fareyle tutma, arkaya/öne geçme, otomatik açılış ve kaldırma denendi. Gerçek Linux masaüstünde (GNOME, KDE, Wayland), sistem simgesinde, çok ekranda ve ölçeklemede denenmedi.
 - GNOME'da sistem simgesi görünmeyebilir; uygulamayı menüden yeniden açmak panoyu açar.
 
-## Telefon sürümü (Android, hazırlanıyor)
+## Telefon sürümü (Android 0.1.0 yayında, gerçek telefonda sonucu bekleniyor)
 - Ekranda gezen pet, kullanıcı seçti. Simge/pencere parkuru, yatak ve çöp merakı yok. iPhone'da bu tür pet yapılamaz.
-- 0.1.0 APK'sı Android 11 sanal telefonda denendi: kurulum, pano, gezme, parmakla sürükleme. Gerçek telefonda, Android 12+ üzerinde, pil ve hız, güncelleme düğmesi (yayın olmadığı için) denenmedi. Yayınlanmadı.
+- 0.1.0 APK'sı Android 11 sanal telefonda denendi: kurulum, pano, gezme, parmakla sürükleme. Gerçek telefonda, Android 12+ üzerinde, pil ve hız, güncelleme düğmesi denenmedi.
 - Linux güncelleme düğmesi bulutta denendi, çalıştı (1.0.1 -> 1.0.18).
 
 ## Konuşulan fikirler (yapılmadı)
@@ -42,4 +42,5 @@ Simgeleri görme, uygulama üstünde 48-60 kare, yatak taşıma, pencerede gezme
 
 ## İndirme
 Linux: https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/MasaustuArkadasim-Linux.tar.gz
+Android: https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/EkranArkadasim.apk
 Windows: https://github.com/berkyzdmr-debug/masaustu-arkadasim/raw/main/MasaustuArkadasim.zip
